@@ -1,0 +1,8 @@
+[build]
+  command = "yarn workspace web build"
+  publish = "apps/.next"
+
+# Local environment variables default setup
+[build.environment]
+  NODE_VERSION = "20"
+  YARN_VERSION = "4.12.0"

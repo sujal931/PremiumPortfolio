@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded dark background for the tab icon visibility -->
+  <rect width="100%" height="100%" rx="110" fill="#080810" />
+  
+  <text 
+    x="50%" 
+    y="52%" 
+    font-family="system-ui, -apple-system, sans-serif" 
+    font-size="140" 
+    font-weight="900" 
+    text-anchor="middle" 
+    dominant-baseline="middle" 
+    fill="#ffffff"
+  >
+    &lt;<tspan fill="url(#grad)">SG</tspan> /&gt;
+  </text>
+</svg>
