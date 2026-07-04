@@ -46,6 +46,17 @@ export const PROFILE = {
 
 export const EXPERIENCE: Experience[] = [
   {
+    company: 'Baudhika',
+    role: 'Full Stack AI Developer',
+    period: 'June 2026 – Present',
+    highlights: [
+      'Designed and built the full user interface and integrated robust APIs for seamless frontend-backend communication',
+      'Implemented secure user authentication and role-based access control (RBAC) to protect user routes and resources',
+      'Developed and integrated interactive AI chatbots to enhance automated customer interaction and support'
+    ],
+    techStack: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'TailwindCSS', 'Gemini/OpenAI API']
+  },
+  {
     company: 'Infosys Springboard',
     role: 'Full Stack Developer | Intern',
     period: 'Feb 2026 – Apr 2026',
