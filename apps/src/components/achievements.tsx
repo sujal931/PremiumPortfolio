@@ -108,34 +108,50 @@ export default function Achievements() {
                 gap: 10,
               }}
             >
-              <Trophy size={20} style={{ color: '#22D3EE' }} />
+              <motion.span
+                animate={{ rotate: [0, -10, 10, -5, 0] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 4 }}
+                style={{ display: 'inline-flex' }}
+              >
+                <Trophy size={20} style={{ color: '#22D3EE' }} />
+              </motion.span>
               Key Milestones
             </h3>
 
             {KEY_ACHIEVEMENTS.map((ach, idx) => (
               <motion.div
                 key={ach.title}
-                initial="hidden"
-                whileInView="show"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                variants={fadeUp}
+                transition={{ duration: 0.6, delay: idx * 0.12 }}
+                whileHover={{
+                  borderColor: 'rgba(139,92,246,0.25)',
+                  y: -3,
+                }}
                 style={{
                   padding: '28px',
                   borderRadius: 20,
                   backgroundColor: 'rgba(255,255,255,0.02)',
                   border: '1px solid rgba(255,255,255,0.06)',
-                  transition: 'border-color 0.3s, transform 0.3s',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(139,92,246,0.25)';
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)';
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                  transition: 'all 0.3s ease',
+                  position: 'relative',
+                  overflow: 'hidden',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
+                {/* Shimmer overlay */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(90deg, transparent, rgba(139,92,246,0.03), transparent)',
+                    backgroundSize: '200% 100%',
+                    animation: 'shimmer 5s ease-in-out infinite',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, position: 'relative' }}>
                   <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#fff' }}>
                     {ach.title}
                   </h4>
@@ -150,15 +166,16 @@ export default function Achievements() {
                       borderRadius: 6,
                       backgroundColor: 'rgba(34,211,238,0.08)',
                       border: '1px solid rgba(34,211,238,0.2)',
+                      flexShrink: 0,
                     }}
                   >
                     {idx === 0 ? 'Hackathon' : 'Open Source'}
                   </span>
                 </div>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', fontWeight: 600, marginBottom: 10 }}>
+                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', fontWeight: 600, marginBottom: 10, position: 'relative' }}>
                   Organized by: {ach.organizer}
                 </p>
-                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6 }}>
+                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, position: 'relative' }}>
                   {ach.description}
                 </p>
               </motion.div>
@@ -178,7 +195,13 @@ export default function Achievements() {
                 gap: 10,
               }}
             >
-              <Award size={20} style={{ color: '#8B5CF6' }} />
+              <motion.span
+                animate={{ scale: [1, 1.15, 1] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                style={{ display: 'inline-flex' }}
+              >
+                <Award size={20} style={{ color: '#8B5CF6' }} />
+              </motion.span>
               Professional Certifications
             </h3>
 
@@ -197,20 +220,35 @@ export default function Achievements() {
                 gap: 18,
               }}
             >
-              {CERTIFICATIONS.map((cert) => (
-                <div
+              {CERTIFICATIONS.map((cert, i) => (
+                <motion.div
                   key={cert}
+                  initial={{ opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  whileHover={{
+                    x: 4,
+                    backgroundColor: 'rgba(139,92,246,0.04)',
+                  }}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     gap: 14,
                     paddingBottom: 14,
                     borderBottom: '1px solid rgba(255,255,255,0.04)',
+                    borderRadius: 8,
+                    padding: '10px 12px 14px',
+                    transition: 'all 0.3s ease',
+                    cursor: 'default',
                   }}
                 >
-                  <div style={{ color: '#8B5CF6', flexShrink: 0 }}>
+                  <motion.div
+                    whileHover={{ scale: 1.2, rotate: 10 }}
+                    style={{ color: '#8B5CF6', flexShrink: 0 }}
+                  >
                     <CheckCircle2 size={18} />
-                  </div>
+                  </motion.div>
                   <span
                     style={{
                       fontSize: '0.95rem',
@@ -220,7 +258,7 @@ export default function Achievements() {
                   >
                     {cert}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
           </div>

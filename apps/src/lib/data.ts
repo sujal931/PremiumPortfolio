@@ -13,6 +13,7 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
+  location: string;
   highlights: string[];
   techStack: string[];
 }
@@ -26,65 +27,72 @@ export interface Education {
 
 export interface Skill {
   name: string;
-  category: 'Languages' | 'Frameworks' | 'Developer Tools' | 'GenAI';
+  category: 'Languages' | 'Frameworks' | 'Developer Tools' | 'DevOps & Cloud' | 'GenAI';
   level: number; // percentage skill level for visual bars
 }
 
 export const PROFILE = {
   name: 'Sujal Gupta',
-  role: 'Full-Stack Developer',
+  role: 'Full-Stack & DevOps Engineer',
   tagline: 'Building Scalable, Intelligent & High-Performance Applications',
-  about: 'I am a passionate Full-Stack Developer specializing in the MERN stack, Next.js, and GenAI. With internships at Infosys, OpenBlockAI, and SmaranAI, I have built scale-optimized microservices, integrated GenAI features, and automated operations. I thrive on creating clean code, optimizing web speed, and solving complex architecture challenges.',
+  about: 'I am a passionate Full-Stack & DevOps Engineer specializing in the MERN stack, Next.js, Spring Boot, and GenAI. With experience at Aurora Forge, Baudhika, Infosys, and OpenBlockAI, I have built enterprise-grade microservices, orchestrated Kubernetes deployments, integrated GenAI features, and automated CI/CD pipelines. I thrive on creating clean code, optimizing infrastructure, and solving complex architecture challenges.',
   email: 'guptasujal869@gmail.com',
-  phone: '+91 9296326827, +977 9820907454',
+  phone: '+977 9820907454',
   github: 'https://github.com/sujal931',
   linkedin: 'https://linkedin.com/in/sujalgupta31',
-  resumeUrl: '/Sujal Gupta - Resume.pdf', // Configured to point to the public resume folder
-  avatar: '/profile.png', // Drop your photo in the public folder and rename to profile.jpg
+  resumeUrl: '/SujalResNep.pdf',
+  avatar: '/profile.png',
   location: 'Kathmandu, Nepal\nOpen to Relocation (Delhi NCR, Noida, Gurugram)'
 };
 
 export const EXPERIENCE: Experience[] = [
   {
+    company: 'Aurora Forge',
+    role: 'Associate Software Engineer',
+    period: 'Jul 2026 – Present',
+    location: 'Kathmandu, Nepal · On-site',
+    highlights: [
+      'Developed and maintained enterprise-grade microservices using Java Spring Boot, serving 15,000+ daily API requests with 99.9% uptime',
+      'Orchestrated containerized deployments on Kubernetes clusters managed via Rancher, implementing ArgoCD for GitOps-based continuous delivery pipelines',
+      'Configured Keycloak for centralized identity and access management (IAM), enabling SSO and OAuth2/OIDC authentication across 6+ internal services',
+      'Set up MinIO for S3-compatible object storage and Nexus as a private artifact repository, streamlining build dependency management'
+    ],
+    techStack: ['Java', 'Spring Boot', 'Kubernetes', 'Rancher', 'ArgoCD', 'Keycloak', 'MinIO', 'Nexus']
+  },
+  {
     company: 'Baudhika',
     role: 'Full Stack AI Developer',
-    period: 'June 2026 – Present',
+    period: 'May 2026 – Jul 2026',
+    location: 'Remote',
     highlights: [
-      'Designed and built the full user interface and integrated robust APIs for seamless frontend-backend communication',
-      'Implemented secure user authentication and role-based access control (RBAC) to protect user routes and resources',
-      'Developed and integrated interactive AI chatbots to enhance automated customer interaction and support'
+      'Architected and built responsive user interfaces using Next.js and integrated high-performance RESTful APIs, reducing client-side page load times by 20%',
+      'Deployed secure user authentication and role-based access control (RBAC) to secure private endpoints and prevent unauthorized access',
+      'Created Python-based interactive AI chatbots using LangChain and Gemini API, handling 500+ daily customer queries and improving support response speed by 40%'
     ],
-    techStack: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'TailwindCSS', 'Gemini/OpenAI API']
+    techStack: ['Next.js', 'Python', 'Node.js', 'Express', 'MongoDB', 'TailwindCSS', 'Gemini/OpenAI API']
   },
   {
     company: 'Infosys Springboard',
     role: 'Full Stack Developer | Intern',
     period: 'Feb 2026 – Apr 2026',
+    location: 'Remote',
     highlights: [
-      'Built a centralized inter-college event management platform with role-based dashboards for students, college admins, and super admins, streamlining event hosting and registrations.',
-      'Developed event CRUD, filtering, registration workflows, and feedback/analytics modules, improving event coordination across multiple colleges.'
+      'Co-engineered a centralized inter-college event platform with Angular and Express, scaling registration capacity to support 2,000+ active student users across 5+ colleges',
+      'Engineered streamlined event CRUD workflows and MongoDB query indexing, boosting data filtering speed by 35% and simplifying coordinator setup dashboards'
     ],
     techStack: ['MERN Stack', 'Angular', 'MongoDB']
   },
   {
-    company: 'OpenBlockAI',
+    company: 'OpenBlockAI Private Limited',
     role: 'Full Stack Developer | Intern',
     period: 'Dec 2025 – Mar 2026',
+    location: 'Remote',
     highlights: [
-      'Contributed to 8+ microservices and built full-stack features across Customer, Bank, and Admin portals, ensuring seamless API integrations end-to-end.',
-      'Merged a detailed Pull Request into the main repository and earned recognition as a listed contributor through cross-team collaboration.'
+      'Architected high-performance microservices in Go (Golang) and NestJS, managing API integrations across 8+ internal microservices serving 10,000+ daily requests',
+      'Performed database query tuning, established indexing strategies, and refined PostgreSQL schema storage, reducing query search latency by 40%',
+      'Containerized application workflows using Docker and integrated CI/CD pipelines, reducing deployment cycle times by 25% and ensuring environment consistency'
     ],
-    techStack: ['MERN Stack', 'PostgreSQL', 'NestJS', 'OpenAI API']
-  },
-  {
-    company: 'SmaranAI',
-    role: 'Full Stack Developer | Intern',
-    period: 'Aug 2025 – Sept 2025',
-    highlights: [
-      'Built a Google Sheets integration to fetch and display intern information, improving accessibility and reducing manual tracking by 40%.',
-      'Developed a project assignment system for interns, enhancing coordination between HR and developers.'
-    ],
-    techStack: ['MERN Stack', 'Google OAuth', 'Google Sheets API']
+    techStack: ['ReactJS', 'Go (Golang)', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'MongoDB', 'Docker', 'OpenAI API']
   }
 ];
 
@@ -93,13 +101,7 @@ export const EDUCATION: Education[] = [
     institution: 'Panipat Institute of Engineering and Technology',
     degree: 'Bachelor of Technology in Computer Science and Engineering',
     period: 'Aug 2022 – May 2026',
-    location: 'Haryana, Patti Kalyana'
-  },
-  {
-    institution: 'National Infotech',
-    degree: 'National Examination Board',
-    period: 'Aug 2020 – May 2022',
-    location: 'Birgunj, Nepal'
+    location: 'Patti Kalyana, Haryana'
   }
 ];
 
@@ -208,21 +210,31 @@ export const PROJECTS: Project[] = [
 export const SKILLS: Skill[] = [
   // Languages
   { name: 'JavaScript / TypeScript', category: 'Languages', level: 95 },
+  { name: 'Java', category: 'Languages', level: 88 },
   { name: 'Python', category: 'Languages', level: 85 },
+  { name: 'Go (Golang)', category: 'Languages', level: 78 },
   { name: 'C/C++', category: 'Languages', level: 80 },
   { name: 'SQL (MySQL, PostgreSQL)', category: 'Languages', level: 85 },
-  { name: 'Go (Golang)', category: 'Languages', level: 75 },
   { name: 'HTML/CSS', category: 'Languages', level: 95 },
 
   // Frameworks
+  { name: 'Spring Boot', category: 'Frameworks', level: 85 },
   { name: 'Next.js', category: 'Frameworks', level: 90 },
   { name: 'React', category: 'Frameworks', level: 92 },
   { name: 'Node.js / Express.js', category: 'Frameworks', level: 88 },
   { name: 'NestJS', category: 'Frameworks', level: 80 },
-  { name: 'TailwindCSS', category: 'Frameworks', level: 95 },
-  { name: 'ShadCN', category: 'Frameworks', level: 90 },
+  { name: 'Angular', category: 'Frameworks', level: 75 },
+  { name: 'TailwindCSS / ShadCN', category: 'Frameworks', level: 95 },
   { name: 'Material-UI', category: 'Frameworks', level: 85 },
   { name: 'WordPress', category: 'Frameworks', level: 70 },
+
+  // DevOps & Cloud
+  { name: 'Docker', category: 'DevOps & Cloud', level: 85 },
+  { name: 'Kubernetes', category: 'DevOps & Cloud', level: 80 },
+  { name: 'ArgoCD (GitOps)', category: 'DevOps & Cloud', level: 78 },
+  { name: 'Rancher', category: 'DevOps & Cloud', level: 75 },
+  { name: 'Keycloak (IAM/SSO)', category: 'DevOps & Cloud', level: 78 },
+  { name: 'CI/CD Pipelines', category: 'DevOps & Cloud', level: 82 },
 
   // GenAI
   { name: 'RAG (Retrieval-Augmented Gen)', category: 'GenAI', level: 85 },
@@ -232,19 +244,20 @@ export const SKILLS: Skill[] = [
 
   // Developer Tools
   { name: 'Git & GitHub', category: 'Developer Tools', level: 92 },
-  { name: 'Docker', category: 'Developer Tools', level: 80 },
   { name: 'Postman', category: 'Developer Tools', level: 88 },
   { name: 'Jira', category: 'Developer Tools', level: 75 },
   { name: 'VS Code', category: 'Developer Tools', level: 95 },
+  { name: 'Claude Code', category: 'Developer Tools', level: 85 },
+  { name: 'GitHub Copilot', category: 'Developer Tools', level: 85 },
   { name: 'Antigravity IDE', category: 'Developer Tools', level: 85 }
 ];
 
-export const DEPLOYMENT = ['Netlify', 'Vercel', 'Render'];
-export const LIBRARIES = ['GSAP', 'Mongoose', 'Axios', 'bcrypt', 'JWT Auth'];
+export const DEPLOYMENT = ['Netlify', 'Vercel', 'Render', 'MinIO', 'Nexus'];
+export const LIBRARIES = ['NumPy', 'Pandas', 'GSAP', 'Mongoose', 'Axios', 'bcrypt', 'JWT Auth'];
 
 export const KEY_ACHIEVEMENTS = [
   {
-    title: 'Hackathon - Hacked 3.0',
+    title: 'Hackathon – Hacked 3.0',
     organizer: 'BML Munjal University',
     description: 'Participated in a 24-hour national-level open source hackathon. Presented HealthSync, a healthcare web application aimed at centralizing appointment booking systems across hospitals in India, addressing fragmented booking systems with a unified nationwide platform.'
   },

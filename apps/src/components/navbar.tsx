@@ -29,10 +29,32 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+
+      // Scroll progress
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
+
+      // Active section detection
+      const sections = navLinks.map((l) => l.href.replace('#', ''));
+      let current = '';
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 150) {
+            current = sectionId;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -47,17 +69,32 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        backgroundColor: scrolled ? 'rgba(8,8,16,0.92)' : 'transparent',
+        backgroundColor: scrolled ? 'rgba(5,5,5,0.88)' : 'transparent',
         backdropFilter: scrolled ? 'blur(24px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(139,92,246,0.15)' : '1px solid transparent',
+        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
         transition: 'all 0.4s ease',
       }}
     >
+      {/* Scroll progress bar */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          height: 2,
+          width: `${scrollProgress}%`,
+          background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
+          transition: 'width 0.1s linear',
+          zIndex: 101,
+        }}
+      />
+
       <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <Link href="/" style={{ textDecoration: 'none' }}>
-          <span
-            style={{ fontSize: '1.3rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff' }}
+          <motion.span
+            whileHover={{ scale: 1.05 }}
+            style={{ fontSize: '1.3rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', display: 'inline-block' }}
           >
             {'<'}
             <span
@@ -70,64 +107,84 @@ export default function Navbar() {
               SG
             </span>
             {' />'}
-          </span>
+          </motion.span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              style={{
-                color: 'rgba(255,255,255,0.55)',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                textDecoration: 'none',
-                transition: 'color 0.25s',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = '#fff';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
-              }}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                style={{
+                  color: isActive ? '#fff' : 'rgba(255,255,255,0.55)',
+                  fontSize: '0.875rem',
+                  fontWeight: isActive ? 600 : 500,
+                  textDecoration: 'none',
+                  transition: 'all 0.25s',
+                  padding: '6px 14px',
+                  borderRadius: 999,
+                  position: 'relative',
+                  backgroundColor: isActive ? 'rgba(139,92,246,0.1)' : 'transparent',
+                }}
+                onMouseEnter={(e) => {
+                  if (!isActive) {
+                    (e.currentTarget as HTMLElement).style.color = '#fff';
+                    (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive) {
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
+                    (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-active-indicator"
+                    style={{
+                      position: 'absolute',
+                      bottom: -1,
+                      left: '20%',
+                      right: '20%',
+                      height: 2,
+                      borderRadius: 99,
+                      background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
+                    }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-5">
-          <a
+          <motion.a
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ scale: 1.15, color: '#8B5CF6' }}
             style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.25s' }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = '#8B5CF6';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.4)';
-            }}
           >
             <GithubIcon />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ scale: 1.15, color: '#22D3EE' }}
             style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.25s' }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = '#22D3EE';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.4)';
-            }}
           >
             <LinkedinIcon />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href="#contact"
+            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(139,92,246,0.4)' }}
+            whileTap={{ scale: 0.95 }}
             style={{
               background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
               color: '#fff',
@@ -136,20 +193,12 @@ export default function Navbar() {
               fontSize: '0.82rem',
               fontWeight: 600,
               textDecoration: 'none',
-              transition: 'opacity 0.25s, transform 0.25s',
               display: 'inline-block',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.opacity = '0.82';
-              (e.currentTarget as HTMLElement).style.transform = 'scale(1.04)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.opacity = '1';
-              (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
+              transition: 'all 0.25s',
             }}
           >
             Hire Me
-          </a>
+          </motion.a>
         </div>
 
         <button
@@ -200,33 +249,39 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             style={{
-              backgroundColor: 'rgba(8,8,16,0.98)',
-              borderTop: '1px solid rgba(139,92,246,0.15)',
+              backgroundColor: 'rgba(5,5,5,0.98)',
+              borderTop: '1px solid rgba(255,255,255,0.08)',
               overflow: 'hidden',
             }}
           >
             <div className="px-6 py-4">
-              {navLinks.map((link) => (
-                <a
+              {navLinks.map((link, i) => (
+                <motion.a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
                   style={{
                     display: 'block',
-                    color: 'rgba(255,255,255,0.7)',
+                    color: activeSection === link.href.replace('#', '') ? '#fff' : 'rgba(255,255,255,0.7)',
                     padding: '14px 0',
                     fontSize: '1rem',
-                    fontWeight: 500,
+                    fontWeight: activeSection === link.href.replace('#', '') ? 700 : 500,
                     borderBottom: '1px solid rgba(255,255,255,0.05)',
                     textDecoration: 'none',
                   }}
                 >
                   {link.label}
-                </a>
+                </motion.a>
               ))}
-              <a
+              <motion.a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.35 }}
                 style={{
                   display: 'inline-block',
                   marginTop: 16,
@@ -240,7 +295,7 @@ export default function Navbar() {
                 }}
               >
                 Hire Me
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         )}

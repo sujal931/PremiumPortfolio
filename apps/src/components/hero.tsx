@@ -1,71 +1,179 @@
 'use client';
 
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { PROFILE } from '@/lib/data';
 
-const BlobBg = () => (
-  <div
-    style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none' }}
-  >
-    {/* Purple blob top-left */}
-    <motion.div
-      animate={{ scale: [1, 1.15, 1], x: [0, 40, 0], y: [0, 20, 0] }}
-      transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      style={{
-        position: 'absolute',
-        top: '-15%',
-        left: '-10%',
-        width: '55%',
-        height: '70%',
-        background: 'radial-gradient(circle, rgba(139,92,246,0.28) 0%, transparent 70%)',
-        borderRadius: '50%',
-        filter: 'blur(40px)',
-      }}
+/* ─── 4-Point Sparkle Star Component ─────────────── */
+const SparkleStar = ({ size }: { size: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"
+      fill="#FFFFFF"
     />
-    {/* Cyan blob bottom-right */}
-    <motion.div
-      animate={{ scale: [1, 1.2, 1], x: [0, -30, 0], y: [0, -40, 0] }}
-      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-      style={{
-        position: 'absolute',
-        bottom: '-10%',
-        right: '-10%',
-        width: '60%',
-        height: '65%',
-        background: 'radial-gradient(circle, rgba(34,211,238,0.2) 0%, transparent 70%)',
-        borderRadius: '50%',
-        filter: 'blur(40px)',
-      }}
-    />
-    {/* Small purple accent mid */}
-    <motion.div
-      animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
-      transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 6 }}
-      style={{
-        position: 'absolute',
-        top: '50%',
-        left: '55%',
-        width: '20%',
-        height: '25%',
-        background: 'radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%)',
-        borderRadius: '50%',
-        filter: 'blur(30px)',
-      }}
-    />
-    {/* Subtle grid overlay */}
+  </svg>
+);
+
+/* ─── Realistic Twinkling Starfield (Pure Black Background) ─── */
+const StarField = () => {
+  // 70 micro twinkling stars
+  const [stars] = useState(() =>
+    Array.from({ length: 70 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 2.2 + 1,
+      duration: Math.random() * 3 + 2,
+      delay: Math.random() * 4,
+      minOpacity: Math.random() * 0.15 + 0.05,
+      maxOpacity: Math.random() * 0.65 + 0.35,
+    }))
+  );
+
+  // 14 prominent shining 4-point sparkle stars
+  const [sparkleStars] = useState(() =>
+    Array.from({ length: 14 }, (_, i) => ({
+      id: i,
+      x: (i * 7.1 + (i % 2 === 0 ? 3 : 5)) % 94 + 3,
+      y: (i * 13.7 + 10) % 85 + 5,
+      size: (i % 3 === 0 ? 12 : i % 3 === 1 ? 9 : 7),
+      duration: 2.8 + (i % 4) * 0.7,
+      delay: (i * 0.6) % 3.5,
+    }))
+  );
+
+  return (
     <div
       style={{
         position: 'absolute',
         inset: 0,
-        backgroundImage:
-          'linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)',
-        backgroundSize: '60px 60px',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 0,
+        backgroundColor: '#000000',
       }}
-    />
-  </div>
-);
+    >
+      {/* 70 micro twinkling stars */}
+      {stars.map((s) => (
+        <motion.div
+          key={s.id}
+          animate={{
+            opacity: [s.minOpacity, s.maxOpacity, s.minOpacity],
+            scale: [0.8, 1.3, 0.8],
+          }}
+          transition={{
+            duration: s.duration,
+            repeat: Infinity,
+            delay: s.delay,
+            ease: 'easeInOut',
+          }}
+          style={{
+            position: 'absolute',
+            left: `${s.x}%`,
+            top: `${s.y}%`,
+            width: s.size,
+            height: s.size,
+            borderRadius: '50%',
+            backgroundColor: '#ffffff',
+            boxShadow: `0 0 ${s.size * 3}px rgba(255,255,255,0.95)`,
+          }}
+        />
+      ))}
+
+      {/* 14 prominent 4-point shining sparkle stars */}
+      {sparkleStars.map((s) => (
+        <motion.div
+          key={s.id}
+          animate={{
+            opacity: [0.15, 1, 0.15],
+            scale: [0.35, 1.15, 0.35],
+            rotate: [0, 90, 0],
+          }}
+          transition={{
+            duration: s.duration,
+            repeat: Infinity,
+            delay: s.delay,
+            ease: 'easeInOut',
+          }}
+          style={{
+            position: 'absolute',
+            left: `${s.x}%`,
+            top: `${s.y}%`,
+            filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.9)) drop-shadow(0 0 12px rgba(255,255,255,0.5))',
+          }}
+        >
+          <SparkleStar size={s.size} />
+        </motion.div>
+      ))}
+
+      {/* Gentle shooting star streak */}
+      <motion.div
+        animate={{
+          x: [-100, 800],
+          y: [-60, 600],
+          opacity: [0, 0.9, 0],
+        }}
+        transition={{
+          duration: 2.2,
+          repeat: Infinity,
+          repeatDelay: 8,
+          delay: 2,
+          ease: 'easeOut',
+        }}
+        style={{
+          position: 'absolute',
+          top: '18%',
+          left: '15%',
+          width: 150,
+          height: 1.5,
+          background: 'linear-gradient(90deg, transparent, #ffffff, transparent)',
+          transform: 'rotate(40deg)',
+          filter: 'drop-shadow(0 0 4px #ffffff)',
+        }}
+      />
+    </div>
+  );
+};
+
+/* ─── Typing Effect Hook ────────────────────────── */
+const useTypingEffect = (roles: string[], typeSpeed = 80, deleteSpeed = 50, pauseTime = 2000) => {
+  const [displayText, setDisplayText] = useState('');
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const tick = useCallback(() => {
+    const currentRole = roles[roleIndex];
+
+    if (!isDeleting) {
+      setDisplayText(currentRole.substring(0, displayText.length + 1));
+      if (displayText.length + 1 === currentRole.length) {
+        setTimeout(() => setIsDeleting(true), pauseTime);
+        return;
+      }
+    } else {
+      setDisplayText(currentRole.substring(0, displayText.length - 1));
+      if (displayText.length - 1 === 0) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+        return;
+      }
+    }
+  }, [displayText, isDeleting, roleIndex, roles, pauseTime]);
+
+  useEffect(() => {
+    const speed = isDeleting ? deleteSpeed : typeSpeed;
+    const timer = setTimeout(tick, speed);
+    return () => clearTimeout(timer);
+  }, [tick, isDeleting, typeSpeed, deleteSpeed]);
+
+  return displayText;
+};
+
+const ROLES = ['Full-Stack Developer', 'DevOps Engineer', 'AI Developer', 'Software Engineer'];
 
 export default function Hero() {
+  const typedText = useTypingEffect(ROLES, 80, 40, 2200);
+
   return (
     <section
       style={{
@@ -76,15 +184,16 @@ export default function Hero() {
         justifyContent: 'center',
         padding: '0 24px',
         overflow: 'hidden',
+        backgroundColor: '#000000',
       }}
     >
-      <BlobBg />
+      <StarField />
 
       <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: 780 }}>
         {/* Greeting badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           style={{
             display: 'inline-flex',
@@ -106,6 +215,7 @@ export default function Hero() {
               backgroundColor: '#22D3EE',
               display: 'inline-block',
               boxShadow: '0 0 8px #22D3EE',
+              animation: 'glow-pulse 2s ease-in-out infinite',
             }}
           />
           <span
@@ -134,7 +244,7 @@ export default function Hero() {
             letterSpacing: '0.02em',
           }}
         >
-          Hi there, I'm
+          Hi there, I&apos;m
         </motion.p>
 
         {/* Name */}
@@ -154,8 +264,8 @@ export default function Hero() {
           {PROFILE.name}
         </motion.h1>
 
-        {/* Role with gradient */}
-        <motion.h2
+        {/* Typing role with gradient */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45 }}
@@ -164,13 +274,31 @@ export default function Hero() {
             fontWeight: 700,
             letterSpacing: '-0.02em',
             marginBottom: 28,
-            background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
+            minHeight: '1.3em',
           }}
         >
-          {PROFILE.role}
-        </motion.h2>
+          <span
+            style={{
+              background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            {typedText}
+          </span>
+          <span
+            style={{
+              display: 'inline-block',
+              width: 3,
+              height: 'clamp(1.5rem, 4vw, 2.5rem)',
+              marginLeft: 4,
+              verticalAlign: 'text-bottom',
+              background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
+              borderRadius: 2,
+              animation: 'typing-cursor 1s ease-in-out infinite',
+            }}
+          />
+        </motion.div>
 
         {/* Tagline */}
         <motion.p
@@ -197,7 +325,7 @@ export default function Hero() {
         >
           <motion.a
             href="#projects"
-            whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(139,92,246,0.5)' }}
+            whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(139,92,246,0.5), 0 0 80px rgba(34,211,238,0.2)' }}
             whileTap={{ scale: 0.97 }}
             style={{
               background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
@@ -209,9 +337,11 @@ export default function Hero() {
               textDecoration: 'none',
               display: 'inline-block',
               letterSpacing: '0.02em',
+              position: 'relative',
+              overflow: 'hidden',
             }}
           >
-            View My Work
+            <span style={{ position: 'relative', zIndex: 1 }}>View My Work</span>
           </motion.a>
           <motion.a
             href={PROFILE.resumeUrl}
@@ -264,8 +394,8 @@ export default function Hero() {
             Get In Touch
           </motion.a>
         </motion.div>
- 
-        {/* Tech stack badges */}
+
+        {/* Tech stack badges with staggered animation */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -278,9 +408,17 @@ export default function Hero() {
             marginTop: 56,
           }}
         >
-          {['Next.js', 'React', 'TypeScript', 'Node.js', 'SQL', 'GenAI'].map((tech) => (
-            <span
+          {['Spring Boot', 'Next.js', 'React', 'TypeScript', 'Kubernetes', 'GenAI'].map((tech, i) => (
+            <motion.span
               key={tech}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.2 + i * 0.1 }}
+              whileHover={{
+                borderColor: 'rgba(139,92,246,0.5)',
+                backgroundColor: 'rgba(139,92,246,0.08)',
+                scale: 1.05,
+              }}
               style={{
                 padding: '5px 14px',
                 borderRadius: 999,
@@ -290,10 +428,12 @@ export default function Hero() {
                 border: '1px solid rgba(255,255,255,0.08)',
                 backgroundColor: 'rgba(255,255,255,0.02)',
                 letterSpacing: '0.03em',
+                cursor: 'default',
+                transition: 'all 0.3s ease',
               }}
             >
               {tech}
-            </span>
+            </motion.span>
           ))}
         </motion.div>
       </div>

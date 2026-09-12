@@ -1,12 +1,56 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { PROFILE } from '@/lib/data';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
 } as const;
+
+/* ─── Animated Counter ──────────────────────────── */
+const AnimatedCounter = ({ target, suffix = '' }: { target: string; suffix?: string }) => {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const [count, setCount] = useState(0);
+  const numericPart = parseInt(target.replace(/[^0-9]/g, ''), 10);
+  const hasPlus = target.includes('+');
+  const isNumeric = !isNaN(numericPart) && numericPart > 0 && numericPart < 10000;
+
+  useEffect(() => {
+    if (!isInView || !isNumeric) return;
+    let start = 0;
+    const duration = 1500;
+    const increment = numericPart / (duration / 16);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= numericPart) {
+        setCount(numericPart);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [isInView, numericPart, isNumeric]);
+
+  return (
+    <p
+      ref={ref}
+      style={{
+        fontSize: '1.8rem',
+        fontWeight: 800,
+        background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        marginBottom: 4,
+      }}
+    >
+      {isNumeric ? count : target}{hasPlus && isNumeric ? '+' : ''}{suffix}
+    </p>
+  );
+};
 
 export default function About() {
   return (
@@ -94,35 +138,33 @@ export default function About() {
               {PROFILE.about}
             </p>
 
-            {/* Stats */}
+            {/* Stats with animated counters */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
               {[
-                { num: '3', label: 'Developer Internships' },
-                { num: '6+', label: 'Full-Scale Projects' },
+                { num: '4', label: 'Professional Roles' },
+                { num: '7+', label: 'Full-Scale Projects' },
                 { num: 'GSSoC', label: 'Open Source Contributor' },
                 { num: '2026', label: 'B.Tech CSE Graduate' },
-              ].map((stat) => (
-                <div
+              ].map((stat, i) => (
+                <motion.div
                   key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  whileHover={{
+                    borderColor: 'rgba(139,92,246,0.3)',
+                    transform: 'translateY(-2px)',
+                  }}
                   style={{
                     padding: '20px',
                     borderRadius: 16,
                     backgroundColor: 'rgba(255,255,255,0.03)',
                     border: '1px solid rgba(255,255,255,0.07)',
+                    transition: 'all 0.3s ease',
                   }}
                 >
-                  <p
-                    style={{
-                      fontSize: '1.8rem',
-                      fontWeight: 800,
-                      background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      marginBottom: 4,
-                    }}
-                  >
-                    {stat.num}
-                  </p>
+                  <AnimatedCounter target={stat.num} />
                   <p
                     style={{
                       fontSize: '0.78rem',
@@ -134,16 +176,18 @@ export default function About() {
                   >
                     {stat.label}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* CTA */}
             <div>
-              <a
+              <motion.a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ scale: 1.03, borderColor: 'rgba(139,92,246,0.7)' }}
+                whileTap={{ scale: 0.97 }}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -158,51 +202,26 @@ export default function About() {
                   backgroundColor: 'rgba(139,92,246,0.06)',
                   transition: 'all 0.25s',
                 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(139,92,246,0.7)';
-                  (e.currentTarget as HTMLElement).style.color = '#fff';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(139,92,246,0.4)';
-                  (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.75)';
-                }}
               >
                 View GitHub Profile →
-              </a>
+              </motion.a>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
             style={{ position: 'relative', maxWidth: '400px', width: '100%', margin: '0 auto' }}
           >
-            {/* Glow ring */}
-            <div
-              style={{
-                position: 'absolute',
-                inset: -2,
-                borderRadius: 28,
-                background: 'linear-gradient(135deg, rgba(139,92,246,0.5), rgba(34,211,238,0.5))',
-                padding: 2,
-              }}
-            >
-              <div
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: 26,
-                  backgroundColor: '#080810',
-                }}
-              />
-            </div>
             <div
               style={{
                 position: 'relative',
                 borderRadius: 24,
                 overflow: 'hidden',
+                border: '1px solid rgba(255,255,255,0.1)',
+                boxShadow: '0 20px 50px rgba(0,0,0,0.7)',
               }}
             >
               <img
@@ -224,14 +243,18 @@ export default function About() {
                 }}
               />
               {/* Experience badge */}
-              <div
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.5 }}
                 style={{
                   position: 'absolute',
                   bottom: 24,
                   left: 24,
                   padding: '12px 20px',
                   borderRadius: 14,
-                  backgroundColor: 'rgba(8,8,16,0.8)',
+                  backgroundColor: 'rgba(5,5,5,0.85)',
                   backdropFilter: 'blur(12px)',
                   border: '1px solid rgba(139,92,246,0.3)',
                 }}
@@ -257,7 +280,40 @@ export default function About() {
                 >
                   Class of 2026
                 </p>
-              </div>
+              </motion.div>
+
+              {/* Location badge */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+                style={{
+                  position: 'absolute',
+                  top: 24,
+                  right: 24,
+                  padding: '8px 14px',
+                  borderRadius: 10,
+                  backgroundColor: 'rgba(5,5,5,0.85)',
+                  backdropFilter: 'blur(12px)',
+                  border: '1px solid rgba(34,211,238,0.3)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                }}
+              >
+                <span style={{ fontSize: '0.85rem' }}>📍</span>
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    color: 'rgba(255,255,255,0.7)',
+                    fontWeight: 600,
+                    letterSpacing: '0.03em',
+                  }}
+                >
+                  Kathmandu, Nepal
+                </span>
+              </motion.div>
             </div>
           </motion.div>
         </div>

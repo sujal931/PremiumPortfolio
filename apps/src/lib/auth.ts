@@ -93,6 +93,10 @@ async function verifyCompatiblePassword({
 }
 
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:4000',
+  secret:
+    process.env.BETTER_AUTH_SECRET ||
+    'dev_better_auth_secret_portfolio_4c9a8f2e7b1d6c0a5e3f8b2a1c9d7e6f',
   database: pool,
   trustedOrigins,
   socialProviders,

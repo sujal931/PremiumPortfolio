@@ -95,7 +95,7 @@ export default function Experience() {
               & Education
             </h2>
             <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.4)', maxWidth: 450 }}>
-              A timeline of my professional training, industry internships, and academic background.
+              A timeline of my professional journey, industry roles, and academic background.
             </p>
           </div>
 
@@ -186,14 +186,22 @@ export default function Experience() {
                 {EXPERIENCE.map((exp, index) => (
                   <motion.div
                     key={exp.company + index}
-                    initial="hidden"
-                    whileInView="show"
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    variants={fadeUp}
+                    transition={{ duration: 0.6, delay: index * 0.12 }}
                     style={{ position: 'relative', paddingLeft: 56 }}
                   >
-                    {/* Timeline bullet icon */}
-                    <div
+                    {/* Timeline bullet icon with glow */}
+                    <motion.div
+                      animate={{
+                        boxShadow: [
+                          '0 0 15px rgba(139,92,246,0.4)',
+                          '0 0 25px rgba(139,92,246,0.6)',
+                          '0 0 15px rgba(139,92,246,0.4)',
+                        ],
+                      }}
+                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                       style={{
                         position: 'absolute',
                         left: 0,
@@ -205,34 +213,44 @@ export default function Experience() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 15px rgba(139,92,246,0.4)',
-                        border: '4px solid #080810',
+                        border: '4px solid #050505',
                         zIndex: 2,
                       }}
                     >
                       <Briefcase size={16} color="#fff" />
-                    </div>
+                    </motion.div>
 
                     {/* Timeline Content Card */}
-                    <div
+                    <motion.div
+                      whileHover={{
+                        borderColor: 'rgba(139,92,246,0.25)',
+                        y: -3,
+                      }}
                       style={{
                         padding: '28px',
                         borderRadius: 20,
                         backgroundColor: 'rgba(255,255,255,0.02)',
                         border: '1px solid rgba(255,255,255,0.06)',
                         boxShadow: '0 10px 30px -15px rgba(0,0,0,0.5)',
-                        transition: 'border-color 0.3s, transform 0.3s',
-                      }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(139,92,246,0.25)';
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)';
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                        transition: 'all 0.3s ease',
+                        position: 'relative',
+                        overflow: 'hidden',
                       }}
                     >
-                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-2" style={{ marginBottom: 16 }}>
+                      {/* Shimmer sweep on hover (CSS-based) */}
+                      <div
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background: 'linear-gradient(90deg, transparent, rgba(139,92,246,0.04), transparent)',
+                          backgroundSize: '200% 100%',
+                          animation: 'shimmer 4s ease-in-out infinite',
+                          pointerEvents: 'none',
+                          opacity: 0.5,
+                        }}
+                      />
+
+                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-2" style={{ marginBottom: 16, position: 'relative' }}>
                         <div>
                           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.01em' }}>
                             {exp.role}
@@ -241,21 +259,27 @@ export default function Experience() {
                             {exp.company}
                           </p>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>
-                          <Calendar size={14} />
-                          <span>{exp.period}</span>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-end' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>
+                            <Calendar size={14} />
+                            <span>{exp.period}</span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'rgba(255,255,255,0.3)', fontSize: '0.78rem' }}>
+                            <MapPin size={12} />
+                            <span>{exp.location}</span>
+                          </div>
                         </div>
                       </div>
 
                       {/* Bullet Highlights */}
-                      <ul style={{ paddingLeft: 18, listStyleType: 'disc', color: 'rgba(255,255,255,0.6)', fontSize: '0.92rem', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
+                      <ul style={{ paddingLeft: 18, listStyleType: 'disc', color: 'rgba(255,255,255,0.6)', fontSize: '0.92rem', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20, position: 'relative' }}>
                         {exp.highlights.map((item, hi) => (
                           <li key={hi}>{item}</li>
                         ))}
                       </ul>
 
                       {/* Tech stack badges */}
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, position: 'relative' }}>
                         {exp.techStack.map((tech) => (
                           <span
                             key={tech}
@@ -268,13 +292,14 @@ export default function Experience() {
                               backgroundColor: 'rgba(139,92,246,0.08)',
                               border: '1px solid rgba(139,92,246,0.2)',
                               color: 'rgba(255,255,255,0.7)',
+                              transition: 'all 0.3s ease',
                             }}
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 ))}
               </motion.div>
@@ -290,14 +315,22 @@ export default function Experience() {
                 {EDUCATION.map((edu, index) => (
                   <motion.div
                     key={edu.institution + index}
-                    initial="hidden"
-                    whileInView="show"
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    variants={fadeUp}
+                    transition={{ duration: 0.6, delay: index * 0.12 }}
                     style={{ position: 'relative', paddingLeft: 56 }}
                   >
-                    {/* Timeline bullet icon */}
-                    <div
+                    {/* Timeline bullet icon with glow */}
+                    <motion.div
+                      animate={{
+                        boxShadow: [
+                          '0 0 15px rgba(139,92,246,0.4)',
+                          '0 0 25px rgba(139,92,246,0.6)',
+                          '0 0 15px rgba(139,92,246,0.4)',
+                        ],
+                      }}
+                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                       style={{
                         position: 'absolute',
                         left: 0,
@@ -309,31 +342,26 @@ export default function Experience() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 15px rgba(139,92,246,0.4)',
-                        border: '4px solid #080810',
+                        border: '4px solid #050505',
                         zIndex: 2,
                       }}
                     >
                       <GraduationCap size={18} color="#fff" />
-                    </div>
+                    </motion.div>
 
                     {/* Timeline Content Card */}
-                    <div
+                    <motion.div
+                      whileHover={{
+                        borderColor: 'rgba(139,92,246,0.25)',
+                        y: -3,
+                      }}
                       style={{
                         padding: '28px',
                         borderRadius: 20,
                         backgroundColor: 'rgba(255,255,255,0.02)',
                         border: '1px solid rgba(255,255,255,0.06)',
                         boxShadow: '0 10px 30px -15px rgba(0,0,0,0.5)',
-                        transition: 'border-color 0.3s, transform 0.3s',
-                      }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(139,92,246,0.25)';
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)';
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                        transition: 'all 0.3s ease',
                       }}
                     >
                       <div className="flex flex-col md:flex-row md:items-start justify-between gap-2" style={{ marginBottom: 12 }}>
@@ -355,7 +383,7 @@ export default function Experience() {
                         <MapPin size={14} />
                         <span>{edu.location}</span>
                       </div>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 ))}
               </motion.div>
