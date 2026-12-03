@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
+import { MotionConfig } from 'framer-motion';
 import { useState } from 'react';
 
 // Create a client that persists across re-renders
@@ -37,8 +38,21 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {children}
-      <Toaster position="bottom-right" />
+      {/* Honour the OS "reduce motion" setting for every framer-motion animation */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <Toaster
+        position="bottom-center"
+        theme="dark"
+        toastOptions={{
+          style: {
+            background: '#191917',
+            color: '#edeae3',
+            border: '1px solid rgb(237 234 227 / 0.14)',
+            fontFamily: 'var(--font-mono-stack)',
+            fontSize: '13px',
+          },
+        }}
+      />
     </QueryClientProvider>
   );
 }

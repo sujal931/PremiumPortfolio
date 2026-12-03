@@ -1,351 +1,264 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+/*
+ * Selected work — an editorial index.
+ * Cursor-following preview adapted from 21st.dev "Hover Image List" by educalvolpz
+ * (https://21st.dev/@educalvolpz/components/hover-image-list): rAF-throttled pointer
+ * tracking, spring follow, velocity-based skew. Extended with expandable case studies.
+ */
+
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { PROJECTS } from '@/lib/data';
-import { ExternalLink } from 'lucide-react';
+import { EASE, Reveal, SectionHeader } from '@/components/fx/motion';
+import { GithubIcon } from '@/components/fx/icons';
 
-const GithubIcon = () => (
-  <svg width={16} height={16} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-  </svg>
-);
+const PREVIEW_W = 300;
+const PREVIEW_H = 220;
+const SPRING = { damping: 26, stiffness: 260 };
+const SKEW_SPRING = { damping: 18, stiffness: 220 };
+const MAX_SKEW = 7;
 
-/* ─── 3D Tilt + Spotlight Card ──────────────────── */
-const ProjectCard = ({ project, index }: { project: typeof PROJECTS[0]; index: number }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-    setTilt({ rotateX, rotateY });
-    setSpotlight({ x: (x / rect.width) * 100, y: (y / rect.height) * 100, opacity: 1 });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-    setSpotlight({ x: 50, y: 50, opacity: 0 });
-  };
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.45, delay: index * 0.07 }}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        position: 'relative',
-        borderRadius: 20,
-        overflow: 'hidden',
-        perspective: 800,
-        transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-        transition: 'transform 0.15s ease-out',
-        willChange: 'transform',
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: 'rgba(255,255,255,0.03)',
-          border: '1px solid rgba(255,255,255,0.07)',
-          borderRadius: 20,
-          overflow: 'hidden',
-          position: 'relative',
-          aspectRatio: '16/9',
-          transition: 'border-color 0.4s',
-        }}
-      >
-        {/* Spotlight cursor follow glow */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 3,
-            pointerEvents: 'none',
-            opacity: spotlight.opacity,
-            transition: 'opacity 0.3s',
-            background: `radial-gradient(circle 200px at ${spotlight.x}% ${spotlight.y}%, rgba(139,92,246,0.15), transparent 70%)`,
-          }}
-        />
-
-        <img
-          src={project.image}
-          alt={project.title}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: project.image.includes('logo') ? 'contain' : 'cover',
-            opacity: project.image.includes('logo') ? 0.85 : 0.5,
-            backgroundColor: project.image.includes('logo')
-              ? (project.image.includes('esg') || project.image.includes('worknet360') ? '#000000' : (project.image.includes('deadgpt') || project.image.includes('voxvista') ? '#050505' : '#ffffff'))
-              : 'transparent',
-            transition: 'opacity 0.5s, transform 0.6s',
-            transform: project.image.includes('esg') ? 'scale(1.25)' : 'scale(1)',
-          }}
-          onMouseEnter={(e) => {
-            const isLogo = project.image.includes('logo');
-            const isEsg = project.image.includes('esg');
-            (e.currentTarget as HTMLElement).style.opacity = isLogo ? '1' : '0.8';
-            (e.currentTarget as HTMLElement).style.transform = isEsg
-              ? 'scale(1.3)'
-              : (isLogo ? 'scale(1.03)' : 'scale(1.05)');
-          }}
-          onMouseLeave={(e) => {
-            const isLogo = project.image.includes('logo');
-            const isEsg = project.image.includes('esg');
-            (e.currentTarget as HTMLElement).style.opacity = isLogo ? '0.85' : '0.5';
-            (e.currentTarget as HTMLElement).style.transform = isEsg ? 'scale(1.25)' : 'scale(1)';
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(to top, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.55) 55%, rgba(5,5,5,0.05) 100%)',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-end',
-            zIndex: 2,
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 10 }}>
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontSize: '0.65rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  padding: '2px 9px',
-                  borderRadius: 999,
-                  backgroundColor: 'rgba(139,92,246,0.18)',
-                  border: '1px solid rgba(139,92,246,0.3)',
-                  color: 'rgba(255,255,255,0.65)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h3
-            style={{
-              fontSize: '1.35rem',
-              fontWeight: 800,
-              color: '#fff',
-              letterSpacing: '-0.02em',
-              marginBottom: 6,
-            }}
-          >
-            {project.title}
-          </h3>
-          <p
-            style={{
-              fontSize: '0.83rem',
-              color: 'rgba(255,255,255,0.48)',
-              lineHeight: 1.6,
-              marginBottom: 16,
-            }}
-          >
-            {project.description}
-          </p>
-          <div style={{ display: 'flex', gap: 16 }}>
-            {project.link !== '#' && (
-              <motion.a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, color: '#67E8F9' }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  color: '#22D3EE',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s',
-                }}
-              >
-                <ExternalLink size={14} /> Live Demo
-              </motion.a>
-            )}
-            {project.github !== '#' && (
-              <motion.a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, color: '#8B5CF6' }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  color: 'rgba(255,255,255,0.5)',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s',
-                }}
-              >
-                <GithubIcon /> Source
-              </motion.a>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Animated gradient border on hover */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderRadius: 20,
-          padding: 1,
-          background: `linear-gradient(135deg, rgba(139,92,246,${spotlight.opacity * 0.4}), rgba(34,211,238,${spotlight.opacity * 0.3}))`,
-          WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-          WebkitMaskComposite: 'xor',
-          maskComposite: 'exclude',
-          pointerEvents: 'none',
-          transition: 'opacity 0.3s',
-          zIndex: 4,
-        }}
-      />
-    </motion.div>
-  );
-};
+const hasLink = (href: string) => Boolean(href) && href !== '#';
 
 export default function Projects() {
-  const allTags = ['All', ...Array.from(new Set(PROJECTS.flatMap((p) => p.tags)))];
-  const [activeTag, setActiveTag] = useState('All');
-  const filtered =
-    activeTag === 'All' ? PROJECTS : PROJECTS.filter((p) => p.tags.includes(activeTag));
+  const reduce = useReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const last = useRef<{ t: number; x: number } | null>(null);
+  const pending = useRef<{ x: number; y: number } | null>(null);
+  const raf = useRef<number | null>(null);
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const skew = useMotionValue(0);
+  const sx = useSpring(x, SPRING);
+  const sy = useSpring(y, SPRING);
+  const sSkew = useSpring(skew, SKEW_SPRING);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setFinePointer(mq.matches);
+    const on = (e: MediaQueryListEvent) => setFinePointer(e.matches);
+    mq.addEventListener('change', on);
+    return () => {
+      mq.removeEventListener('change', on);
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
+  const onPointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (!finePointer) return;
+      pending.current = { x: e.clientX, y: e.clientY };
+      if (raf.current) return;
+      raf.current = requestAnimationFrame((now) => {
+        raf.current = null;
+        const p = pending.current;
+        const el = listRef.current;
+        if (!p || !el) return;
+        const r = el.getBoundingClientRect();
+        const lx = p.x - r.left;
+        const ly = p.y - r.top;
+        if (!reduce && last.current) {
+          const dt = Math.min(now - last.current.t, 50);
+          if (dt > 0) skew.set(Math.max(-MAX_SKEW, Math.min(MAX_SKEW, ((lx - last.current.x) / dt) * 0.12)));
+        }
+        last.current = { t: now, x: lx };
+        x.set(lx + 24);
+        y.set(ly - PREVIEW_H / 2);
+      });
+    },
+    [finePointer, reduce, skew, x, y],
+  );
+
+  const showPreview = finePointer && hovered !== null && hovered !== open;
+  const active = hovered === null ? null : PROJECTS[hovered];
 
   return (
-    <section
-      id="projects"
-      style={{ padding: '120px 24px', position: 'relative', overflow: 'hidden' }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '5%',
-          left: '-5%',
-          width: '40%',
-          height: '50%',
-          background: 'radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)',
-          borderRadius: '50%',
-          filter: 'blur(60px)',
-          pointerEvents: 'none',
-        }}
+    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <SectionHeader
+        id="work-title"
+        index="01"
+        label="Selected work"
+        title="Things I’ve shipped."
+        italic={['shipped']}
+        aside={
+          <>
+            {PROJECTS.length} products across AI, e-learning and enterprise tooling, built end to end.
+            <span className="hidden md:inline"> Hover to preview, open a row for the story.</span>
+          </>
+        }
       />
 
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}
-        >
-          <span
-            style={{
-              width: 40,
-              height: 2,
-              background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-              borderRadius: 2,
-            }}
-          />
-          <span
-            style={{
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            Selected Works
-          </span>
-        </motion.div>
+      <div
+        ref={listRef}
+        onPointerMove={onPointerMove}
+        onPointerLeave={() => {
+          setHovered(null);
+          last.current = null;
+        }}
+        className="relative mt-16 md:mt-24"
+      >
+        <ul className="border-b border-line">
+          {PROJECTS.map((p, i) => {
+            const isOpen = open === i;
+            const dim = hovered !== null && hovered !== i && !isOpen;
+            const panelId = `project-panel-${i}`;
+            return (
+              <li key={p.title} className="border-t border-line">
+                <Reveal y={16} delay={Math.min(i * 0.04, 0.2)}>
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      data-cursor={isOpen ? 'Close' : 'Open'}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      onMouseEnter={() => finePointer && setHovered(i)}
+                      className={`group grid w-full font-sans tracking-normal grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-6 text-left transition-opacity duration-300 md:grid-cols-[4rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_3rem] md:gap-x-6 md:py-8 ${
+                        dim ? 'opacity-35' : 'opacity-100'
+                      }`}
+                    >
+                      <span className="font-mono text-xs text-paper-mute">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-display text-[clamp(2rem,4.6vw,4.25rem)] leading-none text-paper transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+                        {p.title}
+                      </span>
+                      <span className="hidden text-[15px] text-paper-dim md:block">{p.subtitle}</span>
+                      <span className="hidden font-mono text-[11px] uppercase tracking-[0.06em] text-paper-mute lg:block">
+                        {p.tags.slice(0, 3).join(' · ')}
+                      </span>
+                      <span
+                        className={`grid h-11 w-11 place-items-center justify-self-end rounded-full border transition-all duration-300 ${
+                          isOpen ? 'rotate-45 border-signal bg-signal text-on-signal' : 'border-line-strong text-paper group-hover:border-paper'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <Plus size={18} />
+                      </span>
+                      <span className="col-span-2 col-start-2 mt-2 text-sm text-paper-dim md:hidden">{p.subtitle}</span>
+                    </button>
+                  </h3>
+                </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8"
-          style={{ marginBottom: 52 }}
-        >
-          <h2
-            style={{
-              fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              color: '#fff',
-              lineHeight: 1.15,
-            }}
-          >
-            Projects I&apos;ve{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              built
-            </span>
-          </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {allTags.map((tag) => (
-              <motion.button
-                key={tag}
-                onClick={() => setActiveTag(tag)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                style={{
-                  padding: '7px 18px',
-                  borderRadius: 999,
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  transition: 'all 0.25s',
-                  background:
-                    activeTag === tag
-                      ? 'linear-gradient(135deg, #8B5CF6, #22D3EE)'
-                      : 'rgba(255,255,255,0.04)',
-                  color: activeTag === tag ? '#fff' : 'rgba(255,255,255,0.45)',
-                  border: activeTag === tag ? 'none' : '1px solid rgba(255,255,255,0.09)',
-                }}
-              >
-                {tag}
-              </motion.button>
-            ))}
-          </div>
-        </motion.div>
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-label={`${p.title} details`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.6, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-[4rem_1fr] md:gap-x-6 lg:grid-cols-[4rem_minmax(0,1.3fr)_minmax(0,2fr)]">
+                        <div className="hidden md:block" />
+                        <div className="flex flex-col gap-6">
+                          <div className="relative aspect-[4/3] w-full max-w-[420px] overflow-hidden rounded-lg border border-line bg-ink-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={p.image}
+                              alt={`${p.title} logo`}
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-contain p-10"
+                            />
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {hasLink(p.link) ? (
+                              <a
+                                href={p.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                data-cursor="Visit"
+                                className="group inline-flex h-11 items-center gap-2 rounded-full bg-paper px-5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-signal"
+                              >
+                                Live site
+                                <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                              </a>
+                            ) : null}
+                            {hasLink(p.github) ? (
+                              <a
+                                href={p.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm text-paper transition-colors duration-200 hover:border-paper"
+                              >
+                                <GithubIcon size={15} />
+                                Source
+                              </a>
+                            ) : null}
+                          </div>
+                        </div>
+                        <div className="md:col-start-2 lg:col-start-auto">
+                          <p className="max-w-[52ch] text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.45] text-paper text-pretty">
+                            {p.description}
+                          </p>
+                          <ul className="mt-8 flex max-w-[60ch] flex-col gap-4">
+                            {p.highlights.map((h) => (
+                              <li key={h} className="grid grid-cols-[1.25rem_1fr] gap-2 text-[15px] leading-relaxed text-paper-dim">
+                                <span className="mt-[0.7em] h-px w-3 bg-signal" aria-hidden="true" />
+                                {h}
+                              </li>
+                            ))}
+                          </ul>
+                          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tech stack">
+                            {p.tags.map((t) => (
+                              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-paper-dim">
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => (
-              <ProjectCard key={project.title} project={project} index={i} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* cursor-following preview (fine pointers only) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden md:block">
+          <motion.div
+            className="absolute left-0 top-0 overflow-hidden rounded-lg border border-line-strong bg-ink-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
+            style={{ width: PREVIEW_W, height: PREVIEW_H, x: sx, y: sy, skewX: reduce ? 0 : sSkew }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: showPreview ? 1 : 0, scale: showPreview ? 1 : 0.9 }}
+            transition={{ type: 'spring', bounce: 0.1, duration: 0.3 }}
+          >
+            <AnimatePresence initial={false}>
+              {active ? (
+                <motion.div
+                  key={active.title}
+                  initial={{ opacity: 0, scale: 1.08 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  className="absolute inset-0"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={active.image} alt="" className="absolute inset-0 h-full w-full object-contain p-10" />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-paper-dim">
+                    {active.subtitle}
+                  </span>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,305 +1,198 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '@/lib/data';
+import { EASE } from '@/components/fx/motion';
+import { useLocalTime } from '@/components/fx/use-local-time';
+import { GithubIcon, LinkedinIcon } from '@/components/fx/icons';
 
-const GithubIcon = () => (
-  <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-  </svg>
-);
-
-const LinkedinIcon = () => (
-  <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-  </svg>
-);
-
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Contact', href: '#contact' },
+const LINKS = [
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [active, setActive] = useState<string>('');
+  const time = useLocalTime();
+  const menuBtn = useRef<HTMLButtonElement>(null);
 
+  /* Hide on scroll down, reveal on scroll up. */
   useEffect(() => {
+    let last = window.scrollY;
     const onScroll = () => {
-      setScrolled(window.scrollY > 30);
-
-      // Scroll progress
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
-
-      // Active section detection
-      const sections = navLinks.map((l) => l.href.replace('#', ''));
-      let current = '';
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
-            current = sectionId;
-          }
-        }
-      }
-      setActiveSection(current);
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < window.innerHeight * 0.6) setActive('');
+      setHidden(y > last && y > 400);
+      last = y;
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /* Track which section is in view. */
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    LINKS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  /* Mobile menu: lock scroll + Escape to close. */
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        menuBtn.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        backgroundColor: scrolled ? 'rgba(5,5,5,0.88)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(24px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
-        transition: 'all 0.4s ease',
-      }}
-    >
-      {/* Scroll progress bar */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          height: 2,
-          width: `${scrollProgress}%`,
-          background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-          transition: 'width 0.1s linear',
-          zIndex: 101,
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-        <Link href="/" style={{ textDecoration: 'none' }}>
-          <motion.span
-            whileHover={{ scale: 1.05 }}
-            style={{ fontSize: '1.3rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', display: 'inline-block' }}
-          >
-            {'<'}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              SG
+    <>
+      <motion.header
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: hidden && !open ? -100 : 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: EASE }}
+        className={`fixed inset-x-0 top-0 z-[90] transition-colors duration-300 ${
+          scrolled && !open ? 'border-b border-line bg-ink/75 backdrop-blur-md' : 'border-b border-transparent'
+        }`}
+      >
+        <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:h-[72px] md:px-10">
+          <a href="#top" className="group flex items-center gap-3" aria-label="Sujal Gupta — back to top">
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-line-strong accent text-lg text-paper transition-colors duration-300 group-hover:border-signal group-hover:text-signal">
+              S
             </span>
-            {' />'}
-          </motion.span>
-        </Link>
+            <span className="hidden text-sm text-paper sm:inline">Sujal Gupta</span>
+          </a>
 
-        <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.replace('#', '');
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                style={{
-                  color: isActive ? '#fff' : 'rgba(255,255,255,0.55)',
-                  fontSize: '0.875rem',
-                  fontWeight: isActive ? 600 : 500,
-                  textDecoration: 'none',
-                  transition: 'all 0.25s',
-                  padding: '6px 14px',
-                  borderRadius: 999,
-                  position: 'relative',
-                  backgroundColor: isActive ? 'rgba(139,92,246,0.1)' : 'transparent',
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) {
-                    (e.currentTarget as HTMLElement).style.color = '#fff';
-                    (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
-                    (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-                  }
-                }}
-              >
-                {link.label}
-                {isActive && (
-                  <motion.div
-                    layoutId="nav-active-indicator"
-                    style={{
-                      position: 'absolute',
-                      bottom: -1,
-                      left: '20%',
-                      right: '20%',
-                      height: 2,
-                      borderRadius: 99,
-                      background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-                    }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-              </a>
-            );
-          })}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {LINKS.map((l, i) => (
+              <li key={l.id}>
+                <a
+                  href={`#${l.id}`}
+                  aria-current={active === l.id ? 'location' : undefined}
+                  className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-200 ${
+                    active === l.id ? 'text-paper' : 'text-paper-dim hover:text-paper'
+                  }`}
+                >
+                  <span className="font-mono text-[10px] text-paper-mute">0{i + 1}</span>
+                  {l.label}
+                  {active === l.id ? (
+                    <motion.span
+                      layoutId="nav-dot"
+                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal"
+                    />
+                  ) : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-4">
+            <span className="hidden font-mono text-xs text-paper-mute md:inline" suppressHydrationWarning>
+              KTM {time || '--:--'}
+            </span>
+            <a
+              href="#contact"
+              className="hidden items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-signal sm:inline-flex"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
+              Let&apos;s talk
+            </a>
+            <button
+              ref={menuBtn}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 font-mono text-xs uppercase tracking-[0.08em] text-paper lg:hidden"
+            >
+              {open ? 'Close' : 'Menu'}
+              <span className="relative block h-2.5 w-3.5" aria-hidden="true">
+                <span
+                  className={`absolute left-0 h-px w-full bg-current transition-transform duration-300 ${open ? 'top-1 rotate-45' : 'top-0'}`}
+                />
+                <span
+                  className={`absolute left-0 h-px w-full bg-current transition-transform duration-300 ${open ? 'top-1 -rotate-45' : 'top-2'}`}
+                />
+              </span>
+            </button>
+          </div>
         </nav>
-
-        <div className="hidden md:flex items-center gap-5">
-          <motion.a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.15, color: '#8B5CF6' }}
-            style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.25s' }}
-          >
-            <GithubIcon />
-          </motion.a>
-          <motion.a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.15, color: '#22D3EE' }}
-            style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.25s' }}
-          >
-            <LinkedinIcon />
-          </motion.a>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(139,92,246,0.4)' }}
-            whileTap={{ scale: 0.95 }}
-            style={{
-              background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-              color: '#fff',
-              padding: '9px 22px',
-              borderRadius: '999px',
-              fontSize: '0.82rem',
-              fontWeight: 600,
-              textDecoration: 'none',
-              display: 'inline-block',
-              transition: 'all 0.25s',
-            }}
-          >
-            Hire Me
-          </motion.a>
-        </div>
-
-        <button
-          className="md:hidden p-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-        >
-          <div
-            style={{
-              width: 24,
-              height: 2,
-              backgroundColor: '#fff',
-              marginBottom: 5,
-              borderRadius: 2,
-              transition: 'transform 0.3s',
-              transform: menuOpen ? 'rotate(45deg) translateY(7px)' : 'none',
-            }}
-          />
-          <div
-            style={{
-              width: 24,
-              height: 2,
-              backgroundColor: '#fff',
-              marginBottom: 5,
-              borderRadius: 2,
-              opacity: menuOpen ? 0 : 1,
-              transition: 'opacity 0.3s',
-            }}
-          />
-          <div
-            style={{
-              width: 24,
-              height: 2,
-              backgroundColor: '#fff',
-              borderRadius: 2,
-              transition: 'transform 0.3s',
-              transform: menuOpen ? 'rotate(-45deg) translateY(-7px)' : 'none',
-            }}
-          />
-        </button>
-      </div>
+      </motion.header>
 
       <AnimatePresence>
-        {menuOpen && (
+        {open ? (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            style={{
-              backgroundColor: 'rgba(5,5,5,0.98)',
-              borderTop: '1px solid rgba(255,255,255,0.08)',
-              overflow: 'hidden',
-            }}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={{ clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="fixed inset-0 z-[85] flex flex-col justify-between bg-ink-2 px-5 pb-8 pt-28 lg:hidden"
           >
-            <div className="px-6 py-4">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
-                  style={{
-                    display: 'block',
-                    color: activeSection === link.href.replace('#', '') ? '#fff' : 'rgba(255,255,255,0.7)',
-                    padding: '14px 0',
-                    fontSize: '1rem',
-                    fontWeight: activeSection === link.href.replace('#', '') ? 700 : 500,
-                    borderBottom: '1px solid rgba(255,255,255,0.05)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  {link.label}
-                </motion.a>
+            <ul className="flex flex-col">
+              {LINKS.map((l, i) => (
+                <li key={l.id} className="overflow-hidden border-b border-line">
+                  <motion.a
+                    href={`#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.05 }}
+                    className="flex items-baseline justify-between py-3 font-display text-[clamp(2.5rem,11vw,4rem)] leading-none text-paper"
+                  >
+                    {l.label}
+                    <span className="font-mono text-xs text-paper-mute">0{i + 1}</span>
+                  </motion.a>
+                </li>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.35 }}
-                style={{
-                  display: 'inline-block',
-                  marginTop: 16,
-                  background: 'linear-gradient(135deg, #8B5CF6, #22D3EE)',
-                  color: '#fff',
-                  padding: '10px 24px',
-                  borderRadius: '999px',
-                  fontSize: '0.875rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                Hire Me
-              </motion.a>
-            </div>
+            </ul>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="flex items-end justify-between gap-6"
+            >
+              <a href={`mailto:${PROFILE.email}`} className="text-sm text-paper-dim underline decoration-line-strong underline-offset-4">
+                {PROFILE.email}
+              </a>
+              <div className="flex gap-2">
+                <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong text-paper">
+                  <GithubIcon />
+                </a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong text-paper">
+                  <LinkedinIcon />
+                </a>
+              </div>
+            </motion.div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
-    </motion.header>
+    </>
   );
 }

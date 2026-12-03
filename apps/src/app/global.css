@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -38,31 +37,45 @@
     --sidebar-border: hsl(220 13% 91%);
     --sidebar-ring: hsl(217.2 91.2% 59.8%);
 
-    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    /* ── Portfolio primitives ── */
+    --ink: #0b0b0a;
+    --ink-2: #111110;
+    --ink-3: #191917;
+    --paper: #edeae3;
+    --paper-dim: #a3a09a;   /* 7.6:1 on ink */
+    --paper-mute: #7c7a74;  /* 4.6:1 on ink — meta text only */
+    --line: rgb(237 234 227 / 0.1);
+    --line-strong: rgb(237 234 227 / 0.2);
+    --signal: #c8f25a;
+    --on-signal: #0b0b0a;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --font-heading: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
+    --font-accent-stack: var(--nf-accent), Georgia, serif;
+    --font-body-stack: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+    --font-mono-stack: var(--nf-mono), ui-monospace, monospace;
 }
 
 .dark {
-    --background: hsl(0 0% 0%);
-    --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 3.5%);
-    --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 3.5%);
-    --popover-foreground: hsl(0 0% 98%);
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(240 5.9% 10%);
-    --secondary: hsl(0 0% 8%);
-    --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(0 0% 8%);
-    --muted-foreground: hsl(240 5% 64.9%);
-    --accent: hsl(0 0% 8%);
-    --accent-foreground: hsl(0 0% 98%);
+    --background: #0b0b0a;
+    --foreground: #edeae3;
+    --card: #111110;
+    --card-foreground: #edeae3;
+    --popover: #111110;
+    --popover-foreground: #edeae3;
+    --primary: #edeae3;
+    --primary-foreground: #0b0b0a;
+    --secondary: #191917;
+    --secondary-foreground: #edeae3;
+    --muted: #191917;
+    --muted-foreground: #a3a09a;
+    --accent: #191917;
+    --accent-foreground: #edeae3;
     --destructive: hsl(0 62.8% 30.6%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 12%);
-    --input: hsl(0 0% 12%);
-    --ring: hsl(240 4.9% 83.9%);
+    --border: rgb(237 234 227 / 0.1);
+    --input: rgb(237 234 227 / 0.14);
+    --ring: #c8f25a;
     --chart-1: hsl(220 70% 50%);
     --chart-2: hsl(160 60% 45%);
     --chart-3: hsl(30 80% 55%);
@@ -115,140 +128,139 @@
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-paper: var(--paper);
+    --color-paper-dim: var(--paper-dim);
+    --color-paper-mute: var(--paper-mute);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-signal: var(--signal);
+    --color-on-signal: var(--on-signal);
+    --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
+    --font-accent: var(--nf-accent), Georgia, serif;
+    --font-sans: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--nf-mono), ui-monospace, monospace;
 }
 
 @layer base {
     * {
         @apply border-border;
     }
+    html {
+        background: var(--ink);
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
     body {
         @apply bg-background text-foreground;
-        font-family: var(--font-sans);
+        font-family: var(--font-body-stack);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: "ss01", "cv11";
+        text-rendering: optimizeLegibility;
     }
-    h1, h2, h3, h4, h5, h6, .font-heading {
+    html, body { overflow-x: clip; }
+    h1, h2, h3, h4, .font-display {
         font-family: var(--font-heading);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+    }
+    /* Serif italic accent for emphasis words inside display type */
+    .accent, h1 em, h2 em, h3 em, .font-display em {
+        font-family: var(--font-accent-stack);
+        font-style: italic;
+        font-weight: 300;
         letter-spacing: -0.02em;
     }
 }
 
-/* ─── Smooth scroll ──────────────────────────────── */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
 }
 
-/* ─── Custom scrollbar ───────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8B5CF6, #22D3EE);
-  border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #A78BFA, #67E8F9);
-}
+/* ─── Selection & focus ──────────────────────────── */
+::selection { background: var(--signal); color: var(--on-signal); }
 
-/* ─── Reusable Keyframes ─────────────────────────── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(1deg); }
-}
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 15px rgba(139,92,246,0.4), 0 0 30px rgba(139,92,246,0.1); }
-  50% { box-shadow: 0 0 25px rgba(139,92,246,0.6), 0 0 50px rgba(139,92,246,0.2); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes pulse-ring {
-  0% { transform: scale(0.95); opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-@keyframes typing-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-@keyframes particle-float {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  25% { transform: translate(10px, -20px) scale(1.1); opacity: 0.7; }
-  50% { transform: translate(-5px, -35px) scale(0.9); opacity: 0.5; }
-  75% { transform: translate(15px, -15px) scale(1.05); opacity: 0.6; }
-}
-@keyframes reveal-up {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes border-glow {
-  0%, 100% { border-color: rgba(139,92,246,0.3); }
-  50% { border-color: rgba(34,211,238,0.5); }
-}
-
-/* ─── Utility classes ────────────────────────────── */
-.glass-card {
-  background: rgba(255,255,255,0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 20px;
-}
-.glass-card:hover {
-  border-color: rgba(139,92,246,0.3);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #8B5CF6, #22D3EE);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.glow-border {
-  animation: border-glow 3s ease-in-out infinite;
-}
-
-.shimmer-bg {
-  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.1), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-.float-animation {
-  animation: float 6s ease-in-out infinite;
-}
-
-.float-slow-animation {
-  animation: float-slow 8s ease-in-out infinite;
-}
-
-.glow-pulse-animation {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
-/* ─── Selection highlight ────────────────────────── */
-::selection {
-  background: rgba(139,92,246,0.4);
-  color: white;
-}
-
-/* ─── Focus styles ───────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #8B5CF6;
-  outline-offset: 2px;
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--ink-3); border-radius: 99px; border: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb:hover { background: #2a2a27; }
+
+/* ─── Skip link ──────────────────────────────────── */
+.skip-link {
+    position: fixed; left: 1rem; top: 1rem; z-index: 200;
+    padding: 0.75rem 1rem; background: var(--signal); color: var(--on-signal);
+    font-family: var(--font-mono-stack); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    transform: translateY(-200%);
+    transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ─── Grain overlay ──────────────────────────────── */
+.grain {
+    position: fixed; inset: -50%; z-index: 100; pointer-events: none;
+    width: 200%; height: 200%;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -10%); }
+    30% { transform: translate(3%, -15%); }
+    50% { transform: translate(12%, 9%); }
+    70% { transform: translate(9%, 4%); }
+    90% { transform: translate(-1%, 7%); }
+}
+
+/* ─── Custom cursor (fine pointers only) ─────────── */
+@media (hover: hover) and (pointer: fine) {
+    html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="button"] { cursor: none; }
+    html.has-cursor input, html.has-cursor textarea { cursor: text; }
+}
+
+/* ─── Section label  "(01) Work" ─────────────────── */
+.eyebrow {
+    font-family: var(--font-mono-stack);
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--paper-mute);
+}
+
+/* ─── Marquee ────────────────────────────────────── */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ─── Pipeline pulse (Stack section) ─────────────── */
+@keyframes travel { from { left: -10%; } to { left: 110%; } }
+.pipe-pulse { animation: travel 2.4s var(--ease-out) infinite; }
+
+/* ─── Live dot ───────────────────────────────────── */
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+.live-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--signal); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--signal); animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* ─── Caret ──────────────────────────────────────── */
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+/* ─── Text balance ───────────────────────────────── */
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }

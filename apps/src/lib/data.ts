@@ -121,6 +121,20 @@ export const PROJECTS: Project[] = [
     github: '#'
   },
   {
+    title: 'AI Agent Portfolio',
+    subtitle: 'Conversational Portfolio',
+    description: 'A portfolio you talk to — visitors ask an AI agent about my work, projects, experience and skills, and get answers instead of scrolling through pages.',
+    tags: ['React', 'Vite', 'TailwindCSS', 'AI Agent', 'Vercel'],
+    highlights: [
+      'Built a chat-first interface with an “Ask me anything” prompt and rotating suggestions to start the conversation.',
+      'Added quick-action chips for Me, Projects, Experience, Skills and Contact so visitors can jump straight to a topic.',
+      'Designed a clean editorial UI with light/dark themes, deployed on Vercel.'
+    ],
+    image: '/logos/ai-portfolio.svg',
+    link: 'https://sujalguptaaiportfolio.vercel.app/',
+    github: '#'
+  },
+  {
     title: 'Baudhika',
     subtitle: 'E-Learning Platform',
     description: 'An interactive, scalable e-learning platform featuring course management, secure authentication (JWT/OAuth), and progress tracking.',
@@ -135,7 +149,22 @@ export const PROJECTS: Project[] = [
     github: '#'
   },
   {
-    title: 'DeadGpt',
+    title: 'Timbstay',
+    subtitle: 'Hotel Booking Platform',
+    description: 'A hotel booking platform where guests discover rooms, check real-time availability and confirm their stay in a few taps — with a clean admin side for managing rooms, rates and reservations.',
+    tags: ['Next.js', 'NestJS', 'Hostinger'],
+    highlights: [
+      'Built a guided booking flow: pick dates and guests, compare rooms, and confirm a reservation without friction.',
+      'Implemented availability checks so rooms can’t be double-booked across overlapping dates.',
+      'Created an admin dashboard to manage room listings, pricing and incoming bookings in one place.',
+      'Designed a responsive, mobile-first Next.js interface backed by a NestJS API, deployed and hosted on Hostinger.'
+    ],
+    image: '/logos/timbstay.svg',
+    link: 'https://timbstay.com/',
+    github: '#'
+  },
+  {
+    title: 'DeadGPT',
     subtitle: 'AI Chatbot',
     description: 'An intelligent AI chatbot capable of web search, memory caching, and contextual responses using the Gemini API.',
     tags: ['Node.js', 'Gemini API', 'Express'],
@@ -144,7 +173,7 @@ export const PROJECTS: Project[] = [
       'Implemented conversational logic, persistent memory storage, and API integrations for real-time information retrieval.',
       'Enhanced user experience with dynamic responses and efficient caching, reducing response latency by 25%.'
     ],
-    image: '/deadgpt_logo.jpg',
+    image: '/logos/deadgpt.svg',
     link: 'https://deadgpt.onrender.com',
     github: 'https://github.com/sujal931/deadgpt'
   },
@@ -158,7 +187,7 @@ export const PROJECTS: Project[] = [
       'Implemented secure authentication, role-based access control, automated report generation, and compliance tracking modules.',
       'Designed a responsive interface to help businesses make data-driven sustainability decisions and streamline ESG reporting.'
     ],
-    image: '/esg_logo.png',
+    image: '/logos/esg.svg',
     link: 'https://esg-nine-amber.vercel.app/login',
     github: '#'
   },
@@ -201,7 +230,7 @@ export const PROJECTS: Project[] = [
       'Implemented role-based dashboards for admins and employees, providing tailored insights and easy access to relevant data.',
       'Optimized database queries and backend APIs for fast retrieval of employee data, improving system performance by 30%.'
     ],
-    image: '/worknet360_logo.png',
+    image: '/logos/worknet360.svg',
     link: '#',
     github: 'https://github.com/sujal931/WorkNet-360'
   }
@@ -252,7 +281,15 @@ export const SKILLS: Skill[] = [
   { name: 'Antigravity IDE', category: 'Developer Tools', level: 85 }
 ];
 
-export const DEPLOYMENT = ['Netlify', 'Vercel', 'Render', 'MinIO', 'Nexus'];
+/* Headline numbers — each one is taken from the experience entries above. */
+export const STATS = [
+  { value: 15, suffix: 'k+', label: 'Daily API requests served by services I maintain' },
+  { value: 99.9, suffix: '%', label: 'Uptime on production Spring Boot microservices', decimals: 1 },
+  { value: 40, suffix: '%', label: 'Query latency cut through PostgreSQL tuning' },
+  { value: 2000, suffix: '+', label: 'Students on an event platform I co-engineered' },
+];
+
+export const DEPLOYMENT = ['Netlify', 'Vercel', 'Render', 'Hostinger', 'MinIO', 'Nexus'];
 export const LIBRARIES = ['NumPy', 'Pandas', 'GSAP', 'Mongoose', 'Axios', 'bcrypt', 'JWT Auth'];
 
 export const KEY_ACHIEVEMENTS = [

@@ -1,46 +1,60 @@
 import type { ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Funnel_Display, Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./global.css";
 import { Providers } from "./providers";
 
+/* Display: Funnel Display, a grotesk drawn for large headlines. Accent: Fraunces italic, used sparingly for emphasis words. */
+const display = Funnel_Display({
+	subsets: ["latin"], // variable font: one file covers every weight
+	variable: "--nf-display",
+	display: "swap",
+});
+
+const accent = Fraunces({
+	subsets: ["latin"],
+	style: ["italic"], // variable font: one file covers every weight
+	variable: "--nf-accent",
+	display: "swap",
+});
+
+const body = Geist({
+	subsets: ["latin"],
+	variable: "--nf-body",
+	display: "swap",
+});
+
+const mono = Geist_Mono({
+	subsets: ["latin"],
+	variable: "--nf-mono",
+	display: "swap",
+});
+
 export const metadata: Metadata = {
-	title: "Sujal Gupta | Full-Stack & DevOps Engineer",
-	description: "Portfolio of Sujal Gupta — Full-Stack & DevOps Engineer specializing in MERN, Spring Boot, Kubernetes, and GenAI. Building scalable, intelligent & high-performance applications.",
-	keywords: ["Sujal Gupta", "Full-Stack Developer", "DevOps Engineer", "MERN Stack", "Spring Boot", "Kubernetes", "Next.js", "React", "GenAI", "Portfolio"],
+	title: "Sujal Gupta — Full-Stack & DevOps Engineer",
+	description:
+		"Sujal Gupta is a full-stack & DevOps engineer in Kathmandu building Next.js products, Spring Boot services and the Kubernetes infrastructure they run on.",
+	keywords: ["Sujal Gupta", "Full-Stack Developer", "DevOps Engineer", "Spring Boot", "Kubernetes", "Next.js", "React", "GenAI", "Portfolio"],
 	authors: [{ name: "Sujal Gupta" }],
-	icons: {
-		icon: "/favicon.svg",
-	},
+	icons: { icon: "/favicon.svg" },
 	openGraph: {
-		title: "Sujal Gupta | Full-Stack & DevOps Engineer",
-		description: "Building Scalable, Intelligent & High-Performance Applications",
+		title: "Sujal Gupta — Full-Stack & DevOps Engineer",
+		description: "From the interface down to the cluster.",
 		type: "website",
 		url: "https://sujal-gupta.netlify.app",
 	},
 };
 
+export const viewport: Viewport = {
+	themeColor: "#0b0b0a",
+	colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en">
-			<head>
-				<link
-					rel="preconnect"
-					href="https://fonts.googleapis.com"
-				/>
-				<link
-					rel="preconnect"
-					href="https://fonts.gstatic.com"
-					crossOrigin="anonymous"
-				/>
-				<link
-					href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-					rel="stylesheet"
-				/>
-			</head>
-			<body style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-				<Providers>
-					{children}
-				</Providers>
+		<html lang="en" className={`dark ${display.variable} ${accent.variable} ${body.variable} ${mono.variable}`}>
+			<body>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);

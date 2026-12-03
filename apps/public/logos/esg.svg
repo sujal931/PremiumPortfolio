@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="ESG Platform logo">
+  <!-- Mark: three arcs (Environmental, Social, Governance) around a leaf -->
+  <g transform="translate(320 180)" fill="none" stroke-width="22" stroke-linecap="round">
+    <path d="M0 -96 A96 96 0 0 1 83.1 48" stroke="#34D399"/>
+    <path d="M65.8 70 A96 96 0 0 1 -65.8 70" stroke="#FBBF24"/>
+    <path d="M-83.1 48 A96 96 0 0 1 -18 -94.3" stroke="#60A5FA"/>
+  </g>
+  <g transform="translate(320 180)">
+    <path d="M-30 30 C-34 -18 2 -46 44 -46 C46 0 18 36 -30 30Z" fill="#34D399"/>
+    <path d="M-30 30 C-8 6 10 -10 30 -30" stroke="#0F2A1F" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="320" y="368" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#EDEAE3">ESG<tspan font-weight="400" fill="#A3A09A"> Platform</tspan></text>
+  <text x="320" y="410" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="15" letter-spacing="4" fill="#8C8A84">
+    <tspan fill="#34D399">ENVIRONMENTAL</tspan> · <tspan fill="#FBBF24">SOCIAL</tspan> · <tspan fill="#60A5FA">GOVERNANCE</tspan>
+  </text>
+</svg>

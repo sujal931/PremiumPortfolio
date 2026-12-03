@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="WorkNet 360 logo">
+  <defs>
+    <linearGradient id="wn-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark: a 360° ring with three connected team nodes -->
+  <g transform="translate(320 178)">
+    <circle r="96" fill="none" stroke="url(#wn-ring)" stroke-width="10" stroke-dasharray="520 83" transform="rotate(-62)"/>
+    <path d="M78 -60l22 -6 -4 22" fill="none" stroke="#6366F1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#EDEAE3" stroke-opacity="0.35" stroke-width="4">
+      <line x1="0" y1="-38" x2="-40" y2="30"/>
+      <line x1="0" y1="-38" x2="40" y2="30"/>
+      <line x1="-40" y1="30" x2="40" y2="30"/>
+    </g>
+    <g fill="#EDEAE3">
+      <circle cx="0" cy="-38" r="20"/>
+      <circle cx="-40" cy="30" r="17"/>
+      <circle cx="40" cy="30" r="17"/>
+    </g>
+    <circle cx="0" cy="-38" r="7" fill="#38BDF8"/>
+  </g>
+  <text x="320" y="368" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#EDEAE3">WorkNet<tspan fill="url(#wn-ring)"> 360</tspan></text>
+  <text x="320" y="410" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="15" letter-spacing="4" fill="#8C8A84">EMPLOYEE MANAGEMENT SYSTEM</text>
+</svg>

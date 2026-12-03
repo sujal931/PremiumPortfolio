@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="AI Agent Portfolio logo">
+  <defs>
+    <linearGradient id="ap-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark: an "ask me" input pill with a sparkle — a portfolio you talk to -->
+  <g transform="translate(320 178)">
+    <rect x="-150" y="-36" width="300" height="72" rx="36" fill="#EDEAE3"/>
+    <text x="-118" y="9" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#6E6C67">Ask me anything…</text>
+    <circle cx="114" cy="0" r="24" fill="url(#ap-grad)"/>
+    <path d="M104 0h20M116 -8l8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 -112 C3 -96 8 -91 24 -88 C8 -85 3 -80 0 -64 C-3 -80 -8 -85 -24 -88 C-8 -91 -3 -96 0 -112Z" fill="url(#ap-grad)"/>
+    <path d="M44 -104 C45.5 -97 48 -95 55 -94 C48 -93 45.5 -91 44 -84 C42.5 -91 40 -93 33 -94 C40 -95 42.5 -97 44 -104Z" fill="#EDEAE3" opacity="0.7"/>
+  </g>
+  <text x="320" y="368" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#EDEAE3">AI <tspan fill="url(#ap-grad)">Portfolio</tspan></text>
+  <text x="320" y="410" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="15" letter-spacing="4" fill="#8C8A84">CONVERSATIONAL · AGENT-POWERED</text>
+</svg>
