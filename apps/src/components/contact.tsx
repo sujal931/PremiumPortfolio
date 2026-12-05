@@ -81,7 +81,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-28 md:px-10 md:pt-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-16 md:px-10 md:pt-24">
       <div className="border-t border-line pt-6">
         <Reveal className="flex items-center gap-3">
           <span className="eyebrow text-signal">(05)</span>
@@ -94,7 +94,7 @@ export default function Contact() {
         <SplitText text="that scales." italicWords={['scales']} className="block md:pl-[12vw]" delay={0.15} />
       </h2>
 
-      <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-24">
+      <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-14">
         {/* direct */}
         <div className="col-span-12 lg:col-span-6">
           <Reveal>

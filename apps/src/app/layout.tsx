@@ -1,19 +1,20 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 import "./global.css";
 import { Providers } from "./providers";
 
-/* Display: Funnel Display, a grotesk drawn for large headlines. Accent: Fraunces italic, used sparingly for emphasis words. */
-const display = Funnel_Display({
+/* Display: Inter Tight, a clean tight grotesk for headlines. Accent: Instrument Serif italic, used sparingly for emphasis words. */
+const display = Inter_Tight({
 	subsets: ["latin"], // variable font: one file covers every weight
 	variable: "--nf-display",
 	display: "swap",
 });
 
-const accent = Fraunces({
+const accent = Instrument_Serif({
 	subsets: ["latin"],
-	style: ["italic"], // variable font: one file covers every weight
+	weight: "400",
+	style: ["italic"],
 	variable: "--nf-accent",
 	display: "swap",
 });

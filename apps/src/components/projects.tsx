@@ -86,7 +86,7 @@ export default function Projects() {
   const active = hovered === null ? null : PROJECTS[hovered];
 
   return (
-    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
       <SectionHeader
         id="work-title"
         index="01"
@@ -108,7 +108,7 @@ export default function Projects() {
           setHovered(null);
           last.current = null;
         }}
-        className="relative mt-16 md:mt-24"
+        className="relative mt-10 md:mt-14"
       >
         <ul className="border-b border-line">
           {PROJECTS.map((p, i) => {

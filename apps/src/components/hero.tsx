@@ -137,7 +137,11 @@ export default function Hero() {
         </Reveal>
 
         {/* name */}
-        <div className="flex flex-1 flex-col justify-center py-10 md:py-0">
+        <div className="relative flex flex-1 flex-col justify-center py-10 md:py-0">
+          {/* terminal fills the empty space beside the name on wide screens */}
+          <Reveal trigger="load" delay={0.95} className="absolute right-0 top-[30%] hidden w-[420px] xl:block">
+            <DeployTerminal />
+          </Reveal>
           <h1 className="font-display text-[clamp(4.5rem,24vw,9rem)] md:text-[clamp(4rem,min(14vw,27svh),15rem)] leading-[0.9] tracking-[-0.06em] text-paper">
             <span className="block">
               <SplitText text="Sujal" trigger="load" delay={0.2} stagger={0.08} />
@@ -195,7 +199,7 @@ export default function Hero() {
             </div>
           </Reveal>
 
-          <Reveal trigger="load" delay={0.95} className="md:col-span-6 md:flex md:justify-end lg:col-span-5 lg:col-start-8">
+          <Reveal trigger="load" delay={0.95} className="md:col-span-6 md:flex md:justify-end lg:col-span-5 lg:col-start-8 xl:hidden">
             <DeployTerminal />
           </Reveal>
         </div>
@@ -203,7 +207,7 @@ export default function Hero() {
         </div>
 
         {/* stats */}
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-24 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-14 md:grid-cols-4">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={0.05 * i}>
               <Stat {...s} delay={0.1 * i} />

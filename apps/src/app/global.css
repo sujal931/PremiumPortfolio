@@ -164,15 +164,15 @@
     html, body { overflow-x: clip; }
     h1, h2, h3, h4, .font-display {
         font-family: var(--font-heading);
-        font-weight: 500;
-        letter-spacing: -0.04em;
+        font-weight: 600;
+        letter-spacing: -0.035em;
     }
     /* Serif italic accent for emphasis words inside display type */
     .accent, h1 em, h2 em, h3 em, .font-display em {
         font-family: var(--font-accent-stack);
         font-style: italic;
-        font-weight: 300;
-        letter-spacing: -0.02em;
+        font-weight: 400;
+        letter-spacing: -0.01em;
     }
 }
 

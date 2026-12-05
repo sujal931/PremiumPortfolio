@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "dev": "cd apps && yarn dev",
+    "build": "cd apps && yarn build"
+  },
   "workspaces": [
     "apps"
   ],

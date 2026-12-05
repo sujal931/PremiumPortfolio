@@ -12,10 +12,10 @@ export default function About() {
   const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
   return (
-    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
       <SectionHeader id="about-title" index="02" label="About" title="The whole path of a request." italic={['whole', 'request.']} />
 
-      <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-24">
+      <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-14">
         {/* photo */}
         <Reveal className="col-span-12 sm:col-span-8 md:col-span-5 lg:col-span-4">
           <figure>

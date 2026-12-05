@@ -103,7 +103,7 @@ export default function Skills() {
   const also = [...DEPLOYMENT, ...LIBRARIES];
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+    <section id="stack" aria-labelledby="stack-title" className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
       <SectionHeader
         id="stack-title"
         index="04"
@@ -113,7 +113,7 @@ export default function Skills() {
         aside="Not a list of logos — this is what I reach for, grouped by the job it does."
       />
 
-      <div className="mt-16 grid grid-cols-1 gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-6">
+      <div className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-6">
         <Cell className="md:col-span-2 lg:col-span-4">
           <CellHead
             index="A — Ship"

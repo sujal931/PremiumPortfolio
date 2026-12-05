@@ -29,7 +29,7 @@ export default function Experience() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+    <section id="experience" aria-labelledby="experience-title" className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
       <SectionHeader
         id="experience-title"
         index="03"
@@ -39,7 +39,7 @@ export default function Experience() {
         aside="Four teams in a year — from intern pull requests to owning production services."
       />
 
-      <ol ref={listRef} className="relative mt-16 md:mt-24">
+      <ol ref={listRef} className="relative mt-10 md:mt-14">
         {/* timeline rail */}
         <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px bg-line md:left-[calc(25%+5px)]" />
         <motion.span
@@ -51,7 +51,7 @@ export default function Experience() {
         {EXPERIENCE.map((job) => {
           const current = job.period.includes('Present');
           return (
-            <li key={job.company} className="relative grid grid-cols-1 gap-y-4 pb-16 pl-10 last:pb-0 md:grid-cols-4 md:gap-x-6 md:pl-0 md:pb-24">
+            <li key={job.company} className="relative grid grid-cols-1 gap-y-4 pb-12 pl-10 last:pb-0 md:grid-cols-4 md:gap-x-6 md:pl-0 md:pb-16">
               {/* node */}
               <span
                 aria-hidden="true"
