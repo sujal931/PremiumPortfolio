@@ -220,10 +220,6 @@
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .rise { animation: rise 0.5s var(--ease-out) backwards; }
 
-/* ─── Caret ──────────────────────────────────────── */
-@keyframes blink { 50% { opacity: 0; } }
-.caret { animation: blink 1s steps(1) infinite; }
-
 /* ─── Text balance ───────────────────────────────── */
 .text-balance { text-wrap: balance; }
 .text-pretty { text-wrap: pretty; }

@@ -44,7 +44,7 @@ export const PROFILE = {
   github: 'https://github.com/sujal931',
   linkedin: 'https://linkedin.com/in/sujalgupta31',
   resumeUrl: '/SujalResNep.pdf',
-  avatar: '/profile.png',
+  avatar: '/sujal-gupta.webp',
   location: 'Kathmandu, Nepal\nOpen to Relocation (Delhi NCR, Noida, Gurugram)'
 };
 

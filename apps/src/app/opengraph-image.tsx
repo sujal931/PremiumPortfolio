@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 
 /** The picture shown when the site is shared on WhatsApp, LinkedIn, Facebook and so on. */
 export default async function OpengraphImage() {
-  const photo = await readFile(join(process.cwd(), 'public/profile.png'), 'base64');
+  const photo = await readFile(join(process.cwd(), 'public/sujal-gupta.jpg'), 'base64');
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', background: '#0b0b0a', color: '#edeae3' }}>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 64 }}>
@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 28, color: '#c8f25a', marginTop: 14 }}>sujalgupta.com.np</div>
         </div>
       </div>
-      <img src={`data:image/png;base64,${photo}`} alt="" width={460} height={630} style={{ objectFit: 'cover', objectPosition: '50% 12%' }} />
+      <img src={`data:image/jpeg;base64,${photo}`} alt="" width={460} height={630} style={{ objectFit: 'cover', objectPosition: '50% 12%' }} />
     </div>,
     size,
   );

@@ -1,80 +1,6 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowDown, ArrowDownToLine } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { PROFILE, STATS } from '@/lib/data';
 import { GithubIcon, LinkedinIcon } from '@/components/fx/icons';
-
-/* ─── Signature element: a tiny deploy terminal that types itself ─── */
-const COMMANDS = [
-  { cmd: 'git push origin main', out: 'pipeline triggered → build · test · scan' },
-  { cmd: 'argocd app sync api-gateway', out: 'Synced · Healthy' },
-  { cmd: 'kubectl rollout status deploy/api', out: 'successfully rolled out' },
-  { cmd: 'curl -s /actuator/health', out: '{"status":"UP"}' },
-];
-
-function DeployTerminal() {
-  const [line, setLine] = useState(0);
-  const [typed, setTyped] = useState('');
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const { cmd } = COMMANDS[line];
-    if (reduce) {
-      setTyped(cmd);
-      setDone(true);
-      const t = window.setTimeout(() => setLine((l) => (l + 1) % COMMANDS.length), 4000);
-      return () => window.clearTimeout(t);
-    }
-    setTyped('');
-    setDone(false);
-    let i = 0;
-    let next: number;
-    const type = window.setInterval(() => {
-      i += 1;
-      setTyped(cmd.slice(0, i));
-      if (i >= cmd.length) {
-        window.clearInterval(type);
-        setDone(true);
-        next = window.setTimeout(() => setLine((l) => (l + 1) % COMMANDS.length), 2600);
-      }
-    }, 45);
-    return () => {
-      window.clearInterval(type);
-      window.clearTimeout(next);
-    };
-  }, [line]);
-
-  return (
-    <div className="w-full rounded-xl border border-line-strong bg-ink-2 font-mono text-[12.5px] leading-relaxed shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)]">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-paper/15" />
-          <span className="h-2 w-2 rounded-full bg-paper/15" />
-          <span className="h-2 w-2 rounded-full bg-paper/15" />
-        </span>
-        <span className="text-paper-mute">sujal@prod ~ zsh</span>
-      </div>
-      <div className="h-[72px] px-4 py-3" aria-live="off">
-        <p className="text-paper">
-          <span className="text-signal">$</span> {typed}
-          {!done ? <span className="caret ml-0.5 inline-block h-3.5 w-[7px] translate-y-0.5 bg-paper" /> : null}
-        </p>
-        <motion.p
-          key={line}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: done ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-          className="text-paper-dim"
-        >
-          <span className="text-signal">✓</span> {COMMANDS[line].out}
-        </motion.p>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   return (
@@ -132,19 +58,16 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="rise relative w-full max-w-[420px] pb-14 lg:col-span-5 lg:justify-self-end" style={{ animationDelay: '0.08s' }}>
+        <div className="rise relative w-full max-w-[420px] lg:col-span-5 lg:justify-self-end" style={{ animationDelay: '0.08s' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/profile.webp"
+            src={PROFILE.avatar}
             alt="Portrait of Sujal Gupta"
-            width={412}
-            height={660}
+            width={1000}
+            height={1250}
             fetchPriority="high"
-            className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_10%]"
+            className="aspect-[4/5] w-full rounded-2xl object-cover"
           />
-          <div className="absolute inset-x-4 bottom-0 lg:-left-10 lg:right-6">
-            <DeployTerminal />
-          </div>
         </div>
       </div>
 
