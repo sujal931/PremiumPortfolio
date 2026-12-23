@@ -5,6 +5,9 @@ export interface Project {
   tags: string[];
   highlights: string[];
   image: string;
+  /** Real screenshot (1280×800) and the brand colour shown behind it. Projects without one are listed as text. */
+  shot?: string;
+  tint?: string;
   link: string;
   github: string;
 }
@@ -117,35 +120,26 @@ export const PROJECTS: Project[] = [
       'Added student accounts with saved progress and mock test results.'
     ],
     image: '/logos/nec-tayari.svg',
+    shot: '/work/nec-tayari.webp',
+    tint: '#1d4fc4',
     link: 'https://nec.sujalgupta.com.np/',
     github: '#'
   },
   {
-    title: 'VoxVista',
-    subtitle: 'Real-Time Chat & Translation',
-    description: 'A real-time AI-powered chat application that removes language barriers with instant translation, generates group chat summaries, and features built-in toxicity detection.',
-    tags: ['React', 'Next.js', 'Socket.io', 'TailwindCSS', 'Gemini API'],
+    title: 'Timbstay',
+    subtitle: 'Hotel Booking Platform',
+    description: 'A hotel booking platform where guests discover rooms, check real-time availability and confirm their stay in a few taps, with a clean admin side for managing rooms, rates and reservations.',
+    tags: ['Next.js', 'NestJS', 'Hostinger'],
     highlights: [
-      'Removes language barriers by translating chat messages instantly in real-time.',
-      'Generates summaries of group conversations to help users catch up on missed discussions quickly.',
-      'Integrates a toxicity checker feature to detect and flag offensive content, ensuring a safe chat environment.'
+      'Built a guided booking flow: pick dates and guests, compare rooms, and confirm a reservation without friction.',
+      'Implemented availability checks so rooms can’t be double-booked across overlapping dates.',
+      'Created an admin dashboard to manage room listings, pricing and incoming bookings in one place.',
+      'Designed a responsive, mobile-first Next.js interface backed by a NestJS API, deployed and hosted on Hostinger.'
     ],
-    image: '/voxvista_logo.png',
-    link: 'https://vox-vista.vercel.app/',
-    github: '#'
-  },
-  {
-    title: 'AI Agent Portfolio',
-    subtitle: 'Conversational Portfolio',
-    description: 'A portfolio you talk to — visitors ask an AI agent about my work, projects, experience and skills, and get answers instead of scrolling through pages.',
-    tags: ['React', 'Vite', 'TailwindCSS', 'AI Agent', 'Vercel'],
-    highlights: [
-      'Built a chat-first interface with an “Ask me anything” prompt and rotating suggestions to start the conversation.',
-      'Added quick-action chips for Me, Projects, Experience, Skills and Contact so visitors can jump straight to a topic.',
-      'Designed a clean editorial UI with light/dark themes, deployed on Vercel.'
-    ],
-    image: '/logos/ai-portfolio.svg',
-    link: 'https://sujalguptaaiportfolio.vercel.app/',
+    image: '/logos/timbstay.svg',
+    shot: '/work/timbstay.webp',
+    tint: '#8f1230',
+    link: 'https://timbstay.com/',
     github: '#'
   },
   {
@@ -159,22 +153,73 @@ export const PROJECTS: Project[] = [
       'Deployed on cloud platforms for high availability, ensuring smooth access for multiple concurrent learners.'
     ],
     image: '/baudhika_logo.png',
+    shot: '/work/baudhika.webp',
+    tint: '#b8690a',
     link: 'https://baudhika.com',
     github: '#'
   },
   {
-    title: 'Timbstay',
-    subtitle: 'Hotel Booking Platform',
-    description: 'A hotel booking platform where guests discover rooms, check real-time availability and confirm their stay in a few taps — with a clean admin side for managing rooms, rates and reservations.',
-    tags: ['Next.js', 'NestJS', 'Hostinger'],
+    title: 'VoxVista',
+    subtitle: 'Real-Time Chat & Translation',
+    description: 'A real-time AI-powered chat application that removes language barriers with instant translation, generates group chat summaries, and features built-in toxicity detection.',
+    tags: ['React', 'Next.js', 'Socket.io', 'TailwindCSS', 'Gemini API'],
     highlights: [
-      'Built a guided booking flow: pick dates and guests, compare rooms, and confirm a reservation without friction.',
-      'Implemented availability checks so rooms can’t be double-booked across overlapping dates.',
-      'Created an admin dashboard to manage room listings, pricing and incoming bookings in one place.',
-      'Designed a responsive, mobile-first Next.js interface backed by a NestJS API, deployed and hosted on Hostinger.'
+      'Removes language barriers by translating chat messages instantly in real-time.',
+      'Generates summaries of group conversations to help users catch up on missed discussions quickly.',
+      'Integrates a toxicity checker feature to detect and flag offensive content, ensuring a safe chat environment.'
     ],
-    image: '/logos/timbstay.svg',
-    link: 'https://timbstay.com/',
+    image: '/voxvista_logo.png',
+    shot: '/work/voxvista.webp',
+    tint: '#4a3bc4',
+    link: 'https://vox-vista.vercel.app/',
+    github: '#'
+  },
+  {
+    title: 'AI Agent Portfolio',
+    subtitle: 'Conversational Portfolio',
+    description: 'A portfolio you talk to: visitors ask an AI agent about my work, projects, experience and skills, and get answers instead of scrolling through pages.',
+    tags: ['React', 'Vite', 'TailwindCSS', 'AI Agent', 'Vercel'],
+    highlights: [
+      'Built a chat-first interface with an “Ask me anything” prompt and rotating suggestions to start the conversation.',
+      'Added quick-action chips for Me, Projects, Experience, Skills and Contact so visitors can jump straight to a topic.',
+      'Designed a clean editorial UI with light/dark themes, deployed on Vercel.'
+    ],
+    image: '/logos/ai-portfolio.svg',
+    shot: '/work/ai-portfolio.webp',
+    tint: '#5b6f9e',
+    link: 'https://sujalguptaaiportfolio.vercel.app/',
+    github: '#'
+  },
+  {
+    title: 'GetCertX',
+    subtitle: 'E-Learning & Certification',
+    description: 'An e-learning and certification platform with smooth animations, course delivery, and a seamless user experience powered by Framer Motion.',
+    tags: ['Next.js', 'Express.js', 'Framer Motion'],
+    highlights: [
+      'Developed an interactive course delivery and certification platform with custom transitions using Framer Motion.',
+      'Built a high-performance Express.js backend managing user certification tracking, course status, and API routes.',
+      'Ensured high accessibility and responsive layout optimization to deliver clean user interfaces across diverse devices.'
+    ],
+    image: '/getcertx_logo.png',
+    shot: '/work/getcertx.webp',
+    tint: '#0c6e64',
+    link: 'https://www.getcertx.com/',
+    github: '#'
+  },
+  {
+    title: 'Tech Hub Cyber',
+    subtitle: 'Printing & Online Utilities',
+    description: 'A service-oriented platform for printing, ticket booking, digital money transfers, and local online utilities.',
+    tags: ['Next.js', 'TailwindCSS', 'Firebase'],
+    highlights: [
+      'Developed a modern service portal for printing, flight/bus ticket booking, digital money transfers, and online utilities.',
+      'Integrated Firebase services for secure real-time data storage, fast querying, and user workflow management.',
+      'Designed a responsive, user-friendly interface with Tailwind CSS, improving load speeds and access for local utility services.'
+    ],
+    image: '/techhubcyber_logo.png',
+    shot: '/work/techhub.webp',
+    tint: '#b4501c',
+    link: 'https://www.techhubcyber.com.np/',
     github: '#'
   },
   {
@@ -203,34 +248,6 @@ export const PROJECTS: Project[] = [
     ],
     image: '/logos/esg.svg',
     link: 'https://esg-nine-amber.vercel.app/login',
-    github: '#'
-  },
-  {
-    title: 'GetCertX',
-    subtitle: 'E-Learning & Certification',
-    description: 'An e-learning and certification platform with smooth animations, course delivery, and a seamless user experience powered by Framer Motion.',
-    tags: ['Next.js', 'Express.js', 'Framer Motion'],
-    highlights: [
-      'Developed an interactive course delivery and certification platform with custom transitions using Framer Motion.',
-      'Built a high-performance Express.js backend managing user certification tracking, course status, and API routes.',
-      'Ensured high accessibility and responsive layout optimization to deliver clean user interfaces across diverse devices.'
-    ],
-    image: '/getcertx_logo.png',
-    link: 'https://www.getcertx.com/',
-    github: '#'
-  },
-  {
-    title: 'Tech Hub Cyber',
-    subtitle: 'Printing & Online Utilities',
-    description: 'A service-oriented platform for printing, ticket booking, digital money transfers, and local online utilities.',
-    tags: ['Next.js', 'TailwindCSS', 'Firebase'],
-    highlights: [
-      'Developed a modern service portal for printing, flight/bus ticket booking, digital money transfers, and online utilities.',
-      'Integrated Firebase services for secure real-time data storage, fast querying, and user workflow management.',
-      'Designed a responsive, user-friendly interface with Tailwind CSS, improving load speeds and access for local utility services.'
-    ],
-    image: '/techhubcyber_logo.png',
-    link: 'https://www.techhubcyber.com.np/',
     github: '#'
   },
   {

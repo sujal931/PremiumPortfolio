@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '@/lib/data';
 import { EASE } from '@/components/fx/motion';
-import { useLocalTime } from '@/components/fx/use-local-time';
 import { GithubIcon, LinkedinIcon } from '@/components/fx/icons';
 
 const LINKS = [
@@ -20,7 +19,6 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>('');
-  const time = useLocalTime();
   const menuBtn = useRef<HTMLButtonElement>(null);
 
   /* Hide on scroll down, reveal on scroll up. */
@@ -71,32 +69,31 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={false}
         animate={{ y: hidden && !open ? -100 : 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: EASE }}
+        transition={{ duration: 0.3, ease: EASE }}
         className={`fixed inset-x-0 top-0 z-[90] transition-colors duration-300 ${
           scrolled && !open ? 'border-b border-line bg-ink/75 backdrop-blur-md' : 'border-b border-transparent'
         }`}
       >
-        <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:h-[72px] md:px-10">
+        <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:h-[72px] md:px-10">
           <a href="#top" className="group flex items-center gap-3" aria-label="Sujal Gupta — back to top">
             <span className="grid h-9 w-9 place-items-center rounded-full border border-line-strong accent text-lg text-paper transition-colors duration-300 group-hover:border-signal group-hover:text-signal">
               S
             </span>
-            <span className="hidden text-sm text-paper sm:inline">Sujal Gupta</span>
+            <span className="text-[15px] font-medium text-paper">Sujal Gupta</span>
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {LINKS.map((l, i) => (
+            {LINKS.map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
                   aria-current={active === l.id ? 'location' : undefined}
-                  className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-200 ${
+                  className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] transition-colors duration-200 ${
                     active === l.id ? 'text-paper' : 'text-paper-dim hover:text-paper'
                   }`}
                 >
-                  <span className="font-mono text-[10px] text-paper-mute">0{i + 1}</span>
                   {l.label}
                   {active === l.id ? (
                     <motion.span
@@ -110,14 +107,10 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-4">
-            <span className="hidden font-mono text-xs text-paper-mute md:inline" suppressHydrationWarning>
-              KTM {time || '--:--'}
-            </span>
             <a
               href="#contact"
               className="hidden items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-signal sm:inline-flex"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
               Let&apos;s talk
             </a>
             <button
@@ -126,7 +119,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 font-mono text-xs uppercase tracking-[0.08em] text-paper lg:hidden"
+              className="flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-[15px] text-paper lg:hidden"
             >
               {open ? 'Close' : 'Menu'}
               <span className="relative block h-2.5 w-3.5" aria-hidden="true">
@@ -152,7 +145,7 @@ export default function Navbar() {
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.6, ease: EASE }}
+            transition={{ duration: 0.35, ease: EASE }}
             className="fixed inset-0 z-[85] flex flex-col justify-between bg-ink-2 px-5 pb-8 pt-28 lg:hidden"
           >
             <ul className="flex flex-col">
@@ -163,11 +156,10 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     initial={{ y: '100%' }}
                     animate={{ y: 0 }}
-                    transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.05 }}
-                    className="flex items-baseline justify-between py-3 font-display text-[clamp(2.5rem,11vw,4rem)] leading-none text-paper"
+                    transition={{ duration: 0.4, ease: EASE, delay: 0.05 + i * 0.03 }}
+                    className="flex items-baseline justify-between py-3 font-display text-[clamp(2rem,9vw,3rem)] leading-none text-paper"
                   >
                     {l.label}
-                    <span className="font-mono text-xs text-paper-mute">0{i + 1}</span>
                   </motion.a>
                 </li>
               ))}
@@ -175,7 +167,7 @@ export default function Navbar() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.2 }}
               className="flex items-end justify-between gap-6"
             >
               <a href={`mailto:${PROFILE.email}`} className="text-sm text-paper-dim underline decoration-line-strong underline-offset-4">

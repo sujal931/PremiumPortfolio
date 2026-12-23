@@ -42,9 +42,9 @@
     --ink-2: #111110;
     --ink-3: #191917;
     --paper: #edeae3;
-    --paper-dim: #a3a09a;   /* 7.6:1 on ink */
-    --paper-mute: #7c7a74;  /* 4.6:1 on ink — meta text only */
-    --line: rgb(237 234 227 / 0.1);
+    --paper-dim: #bdbab2;   /* 10:1 on ink */
+    --paper-mute: #98958d;  /* 6.6:1 on ink, small meta text */
+    --line: rgb(237 234 227 / 0.14);
     --line-strong: rgb(237 234 227 / 0.2);
     --signal: #c8f25a;
     --on-signal: #0b0b0a;
@@ -165,7 +165,8 @@
     h1, h2, h3, h4, .font-display {
         font-family: var(--font-heading);
         font-weight: 600;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.025em;
+        word-spacing: 0.06em;
     }
     /* Serif italic accent for emphasis words inside display type */
     .accent, h1 em, h2 em, h3 em, .font-display em {
@@ -210,52 +211,14 @@
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* ─── Grain overlay ──────────────────────────────── */
-.grain {
-    position: fixed; inset: -50%; z-index: 100; pointer-events: none;
-    width: 200%; height: 200%;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 8s steps(10) infinite;
-}
-@keyframes grain {
-    0%, 100% { transform: translate(0, 0); }
-    10% { transform: translate(-5%, -10%); }
-    30% { transform: translate(3%, -15%); }
-    50% { transform: translate(12%, 9%); }
-    70% { transform: translate(9%, 4%); }
-    90% { transform: translate(-1%, 7%); }
-}
-
-/* ─── Custom cursor (fine pointers only) ─────────── */
-@media (hover: hover) and (pointer: fine) {
-    html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="button"] { cursor: none; }
-    html.has-cursor input, html.has-cursor textarea { cursor: text; }
-}
-
-/* ─── Section label  "(01) Work" ─────────────────── */
-.eyebrow {
-    font-family: var(--font-mono-stack);
-    font-size: 0.75rem;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--paper-mute);
-}
-
-/* ─── Marquee ────────────────────────────────────── */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 48s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-/* ─── Pipeline pulse (Stack section) ─────────────── */
-@keyframes travel { from { left: -10%; } to { left: 110%; } }
-.pipe-pulse { animation: travel 2.4s var(--ease-out) infinite; }
-
 /* ─── Live dot ───────────────────────────────────── */
 @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
 .live-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--signal); }
 .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--signal); animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* ─── Hero entrance: plain CSS, so it starts before the scripts load ─── */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.rise { animation: rise 0.5s var(--ease-out) backwards; }
 
 /* ─── Caret ──────────────────────────────────────── */
 @keyframes blink { 50% { opacity: 0; } }
