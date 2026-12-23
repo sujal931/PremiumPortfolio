@@ -143,11 +143,12 @@ export default function Hero() {
             <DeployTerminal />
           </Reveal>
           <h1 className="font-display text-[clamp(4.5rem,24vw,9rem)] md:text-[clamp(4rem,min(14vw,27svh),15rem)] leading-[0.9] tracking-[-0.06em] text-paper">
-            <span className="block">
-              <SplitText text="Sujal" trigger="load" delay={0.2} stagger={0.08} />
+            <span className="sr-only">Sujal Gupta, Full-Stack &amp; DevOps Engineer</span>
+            <span aria-hidden="true" className="block">
+              <SplitText decorative text="Sujal" trigger="load" delay={0.2} stagger={0.08} />
             </span>
-            <span className="flex items-end gap-6 md:pl-[16vw]">
-              <SplitText text="Gupta" trigger="load" delay={0.32} />
+            <span aria-hidden="true" className="flex items-end gap-6 md:pl-[16vw]">
+              <SplitText decorative text="Gupta" trigger="load" delay={0.32} />
               <motion.span
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}

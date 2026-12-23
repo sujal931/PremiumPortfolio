@@ -48,6 +48,7 @@ export function SplitText({
   stagger = 0.045,
   trigger = 'view',
   italicWords = [],
+  decorative = false,
 }: {
   text: string;
   className?: string;
@@ -55,6 +56,8 @@ export function SplitText({
   stagger?: number;
   trigger?: Trigger;
   italicWords?: string[];
+  /** Set when the parent already provides the readable text. */
+  decorative?: boolean;
 }) {
   const words = text.split(' ');
   const container: Variants = {
@@ -68,7 +71,7 @@ export function SplitText({
 
   return (
     <span className={className}>
-      <span className="sr-only">{text}</span>
+      {decorative ? null : <span className="sr-only">{text}</span>}
       <motion.span aria-hidden="true" className="inline" variants={container} {...triggerProps(trigger)}>
         {words.map((w, i) => (
           <span key={`${w}-${i}`} className="inline-flex overflow-hidden pb-[0.2em] -mb-[0.2em] align-bottom">

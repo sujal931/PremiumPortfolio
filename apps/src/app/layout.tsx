@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 import "./global.css";
 import { Providers } from "./providers";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 /* Display: Inter Tight, a clean tight grotesk for headlines. Accent: Instrument Serif italic, used sparingly for emphasis words. */
 const display = Inter_Tight({
@@ -32,19 +33,22 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "Sujal Gupta — Full-Stack & DevOps Engineer",
-	description:
-		"Sujal Gupta is a full-stack & DevOps engineer in Kathmandu building Next.js products, Spring Boot services and the Kubernetes infrastructure they run on.",
-	keywords: ["Sujal Gupta", "Full-Stack Developer", "DevOps Engineer", "Spring Boot", "Kubernetes", "Next.js", "React", "GenAI", "Portfolio"],
-	authors: [{ name: "Sujal Gupta" }],
+	metadataBase: new URL(SITE_URL),
+	title: { default: SITE_TITLE, template: "%s | Sujal Gupta" },
+	description: SITE_DESCRIPTION,
+	authors: [{ name: "Sujal Gupta", url: SITE_URL }],
+	alternates: { canonical: "/" },
 	icons: { icon: "/favicon.svg" },
 	other: { "google-adsense-account": "ca-pub-4249774356160773" },
 	openGraph: {
-		title: "Sujal Gupta — Full-Stack & DevOps Engineer",
-		description: "From the interface down to the cluster.",
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
 		type: "website",
-		url: "https://sujal-gupta.netlify.app",
+		url: "/",
+		siteName: "Sujal Gupta",
+		locale: "en_US",
 	},
+	twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

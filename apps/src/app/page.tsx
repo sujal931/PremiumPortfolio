@@ -7,10 +7,12 @@ import Skills from '@/components/skills';
 import Contact from '@/components/contact';
 import Footer from '@/components/footer';
 import Cursor from '@/components/fx/cursor';
+import StructuredData from '@/components/structured-data';
 
 export default function PortfolioPage() {
   return (
     <>
+      <StructuredData />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
