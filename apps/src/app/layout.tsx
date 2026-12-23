@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 	keywords: ["Sujal Gupta", "Full-Stack Developer", "DevOps Engineer", "Spring Boot", "Kubernetes", "Next.js", "React", "GenAI", "Portfolio"],
 	authors: [{ name: "Sujal Gupta" }],
 	icons: { icon: "/favicon.svg" },
+	other: { "google-adsense-account": "ca-pub-4249774356160773" },
 	openGraph: {
 		title: "Sujal Gupta — Full-Stack & DevOps Engineer",
 		description: "From the interface down to the cluster.",

@@ -107,6 +107,20 @@ export const EDUCATION: Education[] = [
 
 export const PROJECTS: Project[] = [
   {
+    title: 'NEC Tayari',
+    subtitle: 'Engineering License Exam Prep',
+    description: 'A free study platform for the Nepal Engineering Council license exam in Computer Engineering, with chapter-wise notes, practice sets and timed mock tests.',
+    tags: ['Next.js', 'Supabase', 'PostgreSQL', 'TailwindCSS'],
+    highlights: [
+      'Published notes for all 10 chapters of the Computer Engineering syllabus, free to read without an account.',
+      'Built a timed mock test with 100 questions in 2 hours, plus practice sets with answers.',
+      'Added student accounts with saved progress and mock test results.'
+    ],
+    image: '/logos/nec-tayari.svg',
+    link: 'https://nec.sujalgupta.com.np/',
+    github: '#'
+  },
+  {
     title: 'VoxVista',
     subtitle: 'Real-Time Chat & Translation',
     description: 'A real-time AI-powered chat application that removes language barriers with instant translation, generates group chat summaries, and features built-in toxicity detection.',
